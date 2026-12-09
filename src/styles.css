@@ -508,6 +508,9 @@ body {
 .settings select option { color: #111; }
 .settings textarea { resize: vertical; line-height: 1.4; }
 .settings :focus { outline: calc(var(--u) * 4) solid var(--accent); outline-offset: calc(var(--u) * 2); }
+/* polje otvoreno za uređivanje (OK na daljinskom ili klik) */
+.settings .editing { border-color: var(--accent); background: var(--card-border); outline-style: dashed; }
+.settings-help { margin: calc(var(--u) * -8) 0 calc(var(--u) * 20);font-size: 0.8em; color: var(--muted); line-height: 1.35; }
 .settings .row { display: flex; gap: calc(var(--u) * 10); }
 .settings .row input:first-child { width: calc(var(--u) * 130); flex: none; }
 .settings .row input:last-child { flex: 1; }

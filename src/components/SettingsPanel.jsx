@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BUNDLED } from '../data/bundled.js';
 import { fetchLocations, loadCache, monthKey } from '../data/vaktijaApi.js';
 import { KEYS, SABAH_MIN_BEFORE_SUNRISE as MIN, fmtHM, isSummerTime, parseHM, resolveSabah } from '../lib/schedule.js';
@@ -9,6 +9,10 @@ import { KEYS, SABAH_MIN_BEFORE_SUNRISE as MIN, fmtHM, isSummerTime, parseHM, re
 const PRAYER_LABELS = {
   zora: 'Zora', izlazak: 'Izlazak sunca', podne: 'Podne', ikindija: 'Ikindija', aksam: 'Akšam', jacija: 'Jacija',
 };
+
+// Polja u koja se kuca (tekst, broj, vrijeme, textarea) – ona se otvaraju tek na OK / klik
+const isTextField = (el) =>
+  el?.tagName === 'TEXTAREA' || (el?.tagName === 'INPUT' && el.type !== 'checkbox');
 
 const fmtDate = (d) => `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}.`;
 
@@ -94,21 +98,90 @@ export default function SettingsPanel({ config, now, onSave, onReset, onSync, on
   const [locations, setLocations] = useState(null);
   const panelRef = useRef(null);
 
+  // Polje koje se trenutno uređuje. Sva ostala tekstualna polja su "zaključana" (readOnly),
+  // pa kretanje strelicama ne otvara tastaturu ni birač vremena.
+  const [editing, setEditing] = useState(null);
+  const editingRef = useRef(null);
+  editingRef.current = editing;
+
+  useLayoutEffect(() => {
+    panelRef.current?.querySelectorAll('input, textarea').forEach((el) => {
+      if (!isTextField(el)) return;
+      el.readOnly = el !== editing;
+      el.classList.toggle('editing', el === editing);
+    });
+  });
+
+  const startEdit = (el) => {
+    el.readOnly = false;
+    el.classList.add('editing');
+    setEditing(el);
+    // ponovni fokus nakon otključavanja otvara tastaturu na Androidu
+    el.blur();
+    el.focus();
+    if (el.type === 'time') {
+      try {
+        el.showPicker?.();
+      } catch {
+        /* birač nije dostupan – vrijeme se unosi tastaturom */
+      }
+    } else if (el.type !== 'number') {
+      const end = el.value.length;
+      try {
+        el.setSelectionRange(end, end);
+      } catch {
+        /* neki tipovi polja ne podržavaju kursor */
+      }
+    }
+  };
+
+  const stopEdit = (el) => {
+    setEditing(null);
+    if (!el) return;
+    el.readOnly = true;
+    el.classList.remove('editing');
+    // ponovni fokus zatvara tastaturu, a polje ostaje označeno
+    el.blur();
+    el.focus();
+  };
+
   useEffect(() => {
     fetchLocations().then(setLocations).catch(() => setLocations(null));
     panelRef.current?.querySelector('input, select, button')?.focus();
   }, []);
 
-  // Navigacija daljinskim: gore/dolje kroz polja, Back/Escape zatvara
+  // Fokus otišao na drugo polje (dodir, miš) – završi uređivanje prethodnog
+  useEffect(() => {
+    const panel = panelRef.current;
+    const onFocusIn = (e) => {
+      if (editingRef.current && e.target !== editingRef.current) setEditing(null);
+    };
+    panel.addEventListener('focusin', onFocusIn);
+    return () => panel.removeEventListener('focusin', onFocusIn);
+  }, []);
+
+  // Daljinski: gore/dolje kroz polja, OK otvara polje za uređivanje,
+  // Back/OK završava uređivanje, Back van uređivanja zatvara postavke.
   useEffect(() => {
     const onKey = (e) => {
-      const tag = e.target?.tagName;
-      if (e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack') {
+      const isBack = e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack';
+      const ed = editingRef.current;
+
+      if (ed) {
+        if (isBack || (e.key === 'Enter' && ed.tagName !== 'TEXTAREA')) {
+          e.preventDefault();
+          stopEdit(ed);
+        }
+        return; // dok se uređuje, strelice i tipke rade normalno unutar polja
+      }
+
+      if (isBack) {
         e.preventDefault();
         onClose();
         return;
       }
-      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         // preskoči onemogućena polja (npr. Sačuvaj dok je vrijeme sabaha neispravno)
         const els = [...panelRef.current.querySelectorAll('input, select, textarea, button')].filter((el) => !el.disabled);
@@ -116,11 +189,36 @@ export default function SettingsPanel({ config, now, onSave, onReset, onSync, on
         const n = e.key === 'ArrowDown' ? Math.min(els.length - 1, i + 1) : Math.max(0, i - 1);
         els[n]?.focus();
         els[n]?.scrollIntoView({ block: 'nearest' });
+        return;
       }
+
+      const el = document.activeElement;
+      if (e.key !== 'Enter' || !el || !panelRef.current.contains(el)) return;
+      if (isTextField(el)) {
+        e.preventDefault();
+        startEdit(el);
+      } else if (el.type === 'checkbox') {
+        e.preventDefault();
+        el.click();
+      } else if (el.tagName === 'SELECT' && el.showPicker) {
+        e.preventDefault();
+        try {
+          el.showPicker();
+        } catch {
+          /* ostaje zadano ponašanje */
+        }
+      }
+      // dugmad: Enter ih klikne sam
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  }, [onClose]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Miš / dodir: klik na zaključano polje ga otvara za uređivanje
+  const onPanelClick = (e) => {
+    const el = e.target;
+    if (isTextField(el) && editingRef.current !== el) startEdit(el);
+  };
 
   const set = (path, value) =>
     setDraft((d) => {
@@ -146,8 +244,11 @@ export default function SettingsPanel({ config, now, onSave, onReset, onSync, on
 
   return (
     <div className="settings-backdrop" onDoubleClick={(e) => e.stopPropagation()}>
-      <div className="settings" ref={panelRef} role="dialog" aria-label="Postavke">
+      <div className="settings" ref={panelRef} role="dialog" aria-label="Postavke" onClick={onPanelClick}>
         <h2>Postavke ekrana</h2>
+        <p className="settings-help">
+          Strelice gore/dolje: kretanje kroz polja · OK: uredi polje · OK ili Back: završi uređivanje · Back: zatvori
+        </p>
 
         <fieldset>
           <legend>Džemat i lokacija</legend>

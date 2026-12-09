@@ -9,6 +9,8 @@
     "preview": "vite preview --host"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
     "@fontsource-variable/lora": "^5.3.1",
     "@fontsource-variable/outfit": "^5.3.1",
     "@fontsource/amiri": "^5.3.1",
@@ -16,7 +18,8 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.7.0",
+    "@capacitor/cli": "^8.6.3",
+    "@vitejs/plugin-react": "^6.3.1",
     "vite": "^8.4.1"
   }
 }

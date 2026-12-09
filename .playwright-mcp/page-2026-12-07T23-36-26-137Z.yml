@@ -1,0 +1,13 @@
+- generic [ref=f19e3]:
+  - generic [ref=f19e4]: "[plugin:vite:import-analysis] Failed to parse source for import analysis because the content contains invalid JS syntax. If you are using JSX, make sure to name the file with the .jsx or .tsx extension."
+  - generic [ref=f19e5]: C:/Users/harab/Desktop/tv-vaktija/src/config/defaultConfig.js:15:48
+  - generic [ref=f19e6]: "13 | logoAlt: 'Islamska zajednica u Bosni i Hercegovini', 14 | // Zelena traka na dnu ekrana (prvi red, drugi red); smjenjuje se s obavještenjima i hadisima 15 | welcome: 'Medžlis Islamske zajednice Jablanica | ^ 16 | Dobro došli u džemat Jablanica', 17 |"
+  - generic [ref=f19e7]: at TransformPluginContext._formatLog (file:///C:/Users/harab/Desktop/tv-vaktija/node_modules/vite/dist/node/chunks/node.js:8811:39) at TransformPluginContext.error (file:///C:/Users/harab/Desktop/tv-vaktija/node_modules/vite/dist/node/chunks/node.js:8808:14) at TransformPluginContext.transform (file:///C:/Users/harab/Desktop/tv-vaktija/node_modules/vite/dist/node/chunks/node.js:27732:10) at async EnvironmentPluginContainer.transform (file:///C:/Users/harab/Desktop/tv-vaktija/node_modules/vite/dist/node/chunks/node.js:8581:14) at async loadAndTransform (file:///C:/Users/harab/Desktop/tv-vaktija/node_modules/vite/dist/node/chunks/node.js:19126:26) at async viteTransformMiddleware (file:///C:/Users/harab/Desktop/tv-vaktija/node_modules/vite/dist/node/chunks/node.js:19349:20)
+  - generic [ref=f19e8]:
+    - text: Click outside, press Esc key, or fix the code to dismiss.You can also disable this overlay by setting
+    - code [ref=f19e9]: server.hmr.overlay
+    - text: to
+    - code [ref=f19e10]: "false"
+    - text: in
+    - code [ref=f19e11]: vite.config.js
+    - text: .

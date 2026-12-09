@@ -1,0 +1,388 @@
+[     246ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:17132
+[     382ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5173/favicon.ico:1
+[     445ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/1' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     445ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/1:1
+[     448ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/10' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     448ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/10:1
+[     452ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/3' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     452ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/3:1
+[     454ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/4' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     454ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/4:1
+[     455ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/2' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     455ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/2:1
+[     467ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/11' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     467ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/11:1
+[     469ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/5' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     469ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/5:1
+[     469ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/8' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     469ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/8:1
+[     476ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2026/12' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     476ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2026/12:1
+[     479ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/6' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     479ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/6:1
+[     479ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/9' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     479ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/9:1
+[     479ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/7' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     479ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/7:1
+[  206322ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12066:19)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13024:13)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  206323ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12066:19)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13024:13)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  206322ms] [ERROR] The above error occurred in the <PrayerCards> component:
+
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:37:39)
+    at div
+    at App (http://localhost:5173/src/App.jsx:41:45)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:11666
+[  206331ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12066:19)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13024:13)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15893:12)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15428:36)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15411:6)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15105:21)
+[  207139ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  207146ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  207144ms] [ERROR] The above error occurred in the <PrayerCards> component:
+
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:37:39)
+    at div
+    at App (http://localhost:5173/src/App.jsx:41:45)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:11666
+[  207146ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15893:12)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15428:36)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15411:6)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15105:21)
+[  208208ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  208224ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  208219ms] [ERROR] The above error occurred in the <PrayerCards> component:
+
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:37:39)
+    at div
+    at App (http://localhost:5173/src/App.jsx:41:45)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:11666
+[  208226ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15893:12)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15428:36)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15411:6)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15105:21)
+[  209262ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  209275ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  209271ms] [ERROR] The above error occurred in the <PrayerCards> component:
+
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:37:39)
+    at div
+    at App (http://localhost:5173/src/App.jsx:41:45)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:11666
+[  209280ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15893:12)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15428:36)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15411:6)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15105:21)
+[  210120ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  210137ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  210128ms] [ERROR] The above error occurred in the <PrayerCards> component:
+
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:37:39)
+    at div
+    at App (http://localhost:5173/src/App.jsx:41:45)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:11666
+[  210141ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15893:12)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15428:36)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15411:6)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15105:21)
+[  210874ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  210883ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  210882ms] [ERROR] The above error occurred in the <PrayerCards> component:
+
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:37:39)
+    at div
+    at App (http://localhost:5173/src/App.jsx:41:45)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:11666
+[  210887ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15893:12)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15428:36)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15411:6)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15105:21)
+[  220618ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  220622ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at HTMLUnknownElement.callCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3140:11)
+    at Object.invokeGuardedCallbackDev (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3160:14)
+    at invokeGuardedCallback (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:3199:32)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15901:5)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+[  220623ms] [ERROR] The above error occurred in the <PrayerCards> component:
+
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:37:39)
+    at div
+    at App (http://localhost:5173/src/App.jsx:41:45)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries. @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:11666
+[  220623ms] TypeError: Cannot read properties of undefined (reading 'getTime')
+    at vakatProgress (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:23:20)
+    at PrayerCards (http://localhost:5173/src/components/PrayerCards.jsx?t=1796684428136:56:19)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:9586:19)
+    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:12303:12)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:13019:41)
+    at beginWork$1 (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15893:12)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15479:12)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15428:36)
+    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15411:6)
+    at recoverFromConcurrentError (http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:15105:21)
+[  221195ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:17132
+[  229585ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2026/12' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229585ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2026/12:1
+[  229598ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/3' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229598ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/3:1
+[  229598ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/2' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229599ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/2:1
+[  229599ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/1' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229599ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/1:1
+[  229599ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/4' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229599ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/4:1
+[  229599ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/5' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229599ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/5:1
+[  229600ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/6' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229601ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/6:1
+[  229684ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/9' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229685ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/9:1
+[  229686ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/10' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229687ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/10:1
+[  229690ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/8' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229690ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/8:1
+[  229695ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/7' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229695ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/7:1
+[  229696ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/11' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  229696ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/11:1
+[  264543ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:17132
+[  264657ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/3' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264657ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/3:1
+[  264659ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/7' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264659ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/7:1
+[  264663ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/1' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264664ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/1:1
+[  264679ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/11' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264679ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/11:1
+[  264679ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2026/12' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264679ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2026/12:1
+[  264680ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/8' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264680ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/8:1
+[  264680ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/10' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264680ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/10:1
+[  264680ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/5' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264680ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/5:1
+[  264681ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/9' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264681ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/9:1
+[  264681ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/6' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264681ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/6:1
+[  264681ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/2' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264681ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/2:1
+[  264681ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/4' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[  264681ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/4:1
+[  268389ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:17132
+[  268467ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/1' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268467ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/1:1
+[  268470ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/4' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268470ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/4:1
+[  268472ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/9' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268473ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/9:1
+[  268482ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2026/12' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268482ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2026/12:1
+[  268482ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/10' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268482ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/10:1
+[  268483ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/3' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268483ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/3:1
+[  268483ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/2' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268483ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/2:1
+[  268483ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/5' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268483ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/5:1
+[  268483ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/11' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268483ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/11:1
+[  268483ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/6' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268484ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/6:1
+[  268487ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/7' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268488ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/7:1
+[  268535ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/8' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/:1
+[  268535ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/8:1

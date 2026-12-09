@@ -1,0 +1,539 @@
+/* Sve mjere su u jedinicama dizajna: calc(var(--u) * N) = N piksela na 1920x1080 (ili 1080x1920).
+   --u postavlja App.jsx prema stvarnoj veličini ekrana, pa izgled isto radi na 32" i na 75".
+   Fontovi su uključeni u build (@fontsource), pa rade i bez interneta.
+   Boje prate vizuelni identitet Islamske zajednice: zelena i zlatna. */
+
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; background: #000; }
+body {
+  font-family: "Outfit Variable", Outfit, "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  cursor: none; /* na TV-u nema miša */
+}
+
+/* ---------- Teme ---------- */
+.theme-light {
+  --bg: #efede6;
+  --text: #2a2b2a;
+  --muted: #5b5e5b;
+  --green: #0f7a43;
+  --green-bar: #0f7a43;
+  --green-soft: rgba(15, 122, 67, 0.13);
+  --gold: #9b8a5f;
+  --gold-text: #7a6a42;
+  --gold-bar: #9b8a5f;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-border: rgba(255, 255, 255, 0.95);
+  --row-line: rgba(0, 0, 0, 0.06);
+  --shadow: 0 calc(var(--u) * 10) calc(var(--u) * 28) calc(var(--u) * -10) rgba(70, 60, 40, 0.28);
+  --banner-accent: #ecdfb6;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23a8a293' stroke-width='1.4'%3E%3Crect x='35' y='35' width='50' height='50'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='13'/%3E%3Cpath d='M0 60h25M95 60h25M60 0v25M60 95v25M0 0l25 25M120 0 95 25M0 120l25-25M120 120 95 95'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-opacity: 0.35;
+  /* za panel postavki */
+  --accent: var(--green);
+  --accent-soft: var(--green-soft);
+  --card-border: rgba(0, 0, 0, 0.1);
+  --card-solid: #ffffff;
+  --current-solid: var(--green);
+  --current-text: #ffffff;
+  --warn: #9a6200;
+  --error: #b3261e;
+  --ok: #0f7a43;
+}
+.theme-dark {
+  --bg: #0a1410;
+  --text: #f1efe8;
+  --muted: #9ca69f;
+  --green: #3fbb7b;
+  --green-bar: #0f6a3b;
+  --green-soft: rgba(63, 187, 123, 0.15);
+  --gold: #d0bb8a;
+  --gold-text: #d0bb8a;
+  --gold-bar: #8c7b52;
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-border: rgba(255, 255, 255, 0.07);
+  --row-line: rgba(255, 255, 255, 0.07);
+  --shadow: 0 calc(var(--u) * 10) calc(var(--u) * 28) calc(var(--u) * -10) rgba(0, 0, 0, 0.6);
+  --banner-accent: #ecdfb6;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d0bb8a' stroke-width='1.4'%3E%3Crect x='35' y='35' width='50' height='50'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='13'/%3E%3Cpath d='M0 60h25M95 60h25M60 0v25M60 95v25M0 0l25 25M120 0 95 25M0 120l25-25M120 120 95 95'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-opacity: 0.06;
+  --accent: var(--green);
+  --accent-soft: var(--green-soft);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-solid: #13201a;
+  --current-solid: #0f6a3b;
+  --current-text: #ffffff;
+  --warn: #f0b429;
+  --error: #ff7a6b;
+  --ok: #3fbb7b;
+}
+
+/* ---------- Okvir ekrana ---------- */
+.screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  gap: calc(var(--u) * 18);
+  padding: calc(var(--u) * 30) calc(var(--u) * 48);
+  color: var(--text);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+/* Islamski geometrijski uzorak preko cijele pozadine */
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--pattern);
+  background-size: calc(var(--u) * 150) calc(var(--u) * 150);
+  background-position: center;
+  opacity: var(--pattern-opacity);
+}
+
+/* Položeno (16:9): lijevo sat, datumi, odbrojavanje; desno tabela; dole zelena traka */
+.layout-horizontal {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* sat i odbrojavanje dijele preostalu visinu na jednake dijelove (iste dimenzije) */
+  grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+  column-gap: calc(var(--u) * 30);
+  grid-template-areas:
+    "header header"
+    "clock table"
+    "dates table"
+    "count table"
+    "ramadan ramadan"
+    "banner banner";
+}
+
+/* Uspravno (9:16): kao na takvimu, sve jedno ispod drugog */
+.layout-vertical {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto auto;
+  gap: calc(var(--u) * 20);
+  grid-template-areas:
+    "header"
+    "clock"
+    "dates"
+    "ramadan"
+    "table"
+    "count"
+    "banner";
+  padding: calc(var(--u) * 40) calc(var(--u) * 44);
+}
+
+/* Bijele kartice */
+.surface {
+  background: var(--surface);
+  border: calc(var(--u) * 2) solid var(--surface-border);
+  border-radius: calc(var(--u) * 22);
+  box-shadow: var(--shadow);
+}
+
+/* Cifre fiksne širine (sat, odbrojavanje) */
+.dg { display: inline-block; width: 0.6em; text-align: center; }
+.dg-sep { display: inline-block; width: 0.28em; text-align: center; }
+
+/* ---------- Zaglavlje ---------- */
+.header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 26);
+  min-width: 0;
+}
+.logo { height: calc(var(--u) * 132); width: auto; flex: none; }
+.emblem { width: calc(var(--u) * 132); color: var(--green); }
+.org { text-align: center; min-width: 0; }
+.org-1, .org-2 {
+  font-family: "Lora Variable", Lora, Georgia, serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--green);
+  line-height: 1.15;
+  letter-spacing: 0;
+  word-spacing: -0.14em;
+}
+.org-1 { font-size: calc(var(--u) * 36); }
+.org-2 { font-size: calc(var(--u) * 32); margin-top: calc(var(--u) * 2); }
+.org-3 {
+  font-family: "Lora Variable", Lora, Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--gold-text);
+  font-size: calc(var(--u) * 42);
+  line-height: 1.2;
+  margin-top: calc(var(--u) * 2);
+}
+
+.layout-vertical .logo { height: calc(var(--u) * 120); }
+.layout-vertical .org-1 { font-size: calc(var(--u) * 30); }
+.layout-vertical .org-2 { font-size: calc(var(--u) * 27); }
+.layout-vertical .org-3 { font-size: calc(var(--u) * 38); }
+
+/* ---------- Sat ---------- */
+.clock-block { grid-area: clock; display: flex; justify-content: center; min-width: 0; }
+.clock-card {
+  display: inline-block;
+  font-size: calc(var(--u) * 150);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  padding: calc(var(--u) * 4) calc(var(--u) * 46);
+  color: var(--text);
+}
+.layout-vertical .clock-card { font-size: calc(var(--u) * 140); }
+.layout-horizontal .clock-block { align-items: stretch; min-height: 0; }
+.layout-horizontal .clock-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--u) * 172);
+}
+
+/* ---------- Datumi ---------- */
+.dates { grid-area: dates; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 18); min-width: 0; }
+.date-card {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: calc(var(--u) * 128);
+  padding-right: calc(var(--u) * 18);
+  min-width: 0;
+}
+.date-tab {
+  align-self: stretch;
+  flex: none;
+  width: calc(var(--u) * 50);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 2);
+  background: var(--green-bar);
+  color: #fff;
+  font-size: calc(var(--u) * 24);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.is-hijri .date-tab { background: var(--gold-bar); }
+.date-day {
+  flex: none;
+  font-size: calc(var(--u) * 92);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--green);
+  margin-left: calc(var(--u) * 16);
+}
+.is-hijri .date-day { color: var(--gold); }
+.date-my { display: flex; flex-direction: column; margin-left: calc(var(--u) * 12); min-width: 0; }
+.date-month {
+  font-size: calc(var(--u) * 22);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.is-greg .date-month { color: var(--green); }
+.is-hijri .date-month { color: var(--gold-text); }
+.date-year { font-size: calc(var(--u) * 48); font-weight: 800; line-height: 1.05; color: var(--green); }
+.is-hijri .date-year { color: var(--gold); }
+
+/* ---------- Tabela vakata ---------- */
+.table {
+  grid-area: table;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+.table-head {
+  flex: none;
+  background: var(--green-bar);
+  color: #fff;
+  text-align: center;
+  font-size: calc(var(--u) * 30);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: calc(var(--u) * 10) calc(var(--u) * 20);
+}
+.table-rows { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.row {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--u) * 16);
+  padding: 0 calc(var(--u) * 28);
+  border-top: calc(var(--u) * 2) solid var(--row-line);
+  transition: background 0.6s;
+}
+.row:first-child { border-top: 0; }
+.row-name { display: flex; flex-direction: column; min-width: 0; }
+.row-label {
+  font-size: calc(var(--u) * 30);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row-sub { font-size: calc(var(--u) * 20); font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-time { font-size: calc(var(--u) * 78); font-weight: 800; letter-spacing: -0.01em; line-height: 1.05; color: var(--text); }
+.row-ar {
+  justify-self: end;
+  font-family: Amiri, "Noto Naskh Arabic", "Traditional Arabic", serif;
+  font-size: calc(var(--u) * 38);
+  line-height: 1.2;
+  color: var(--muted);
+}
+.row.is-current { background: var(--green-soft); }
+.row.is-current .row-label,
+.row.is-current .row-time,
+.row.is-current .row-ar,
+.row.is-current .row-sub { color: var(--green); }
+
+.layout-vertical .table-head { font-size: calc(var(--u) * 30); padding: calc(var(--u) * 12) calc(var(--u) * 20); }
+.layout-vertical .row-label { font-size: calc(var(--u) * 30); }
+.layout-vertical .row-time { font-size: calc(var(--u) * 100); }
+.layout-vertical .row-ar { font-size: calc(var(--u) * 40); }
+
+.no-data { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: calc(var(--u) * 30); font-size: calc(var(--u) * 36); color: var(--error); }
+
+/* ---------- Odbrojavanje ---------- */
+.countdown {
+  grid-area: count;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--u) * 14) calc(var(--u) * 24);
+  min-height: 0;
+}
+.countdown.is-empty { visibility: hidden; }
+.countdown-label {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 12);
+  font-size: calc(var(--u) * 30);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--gold-text);
+}
+.countdown-sep { color: var(--muted); font-weight: 400; }
+.countdown-ar { font-family: Amiri, "Noto Naskh Arabic", serif; font-weight: 400; text-transform: none; font-size: 1.05em; }
+.countdown-value { font-size: calc(var(--u) * 124); font-weight: 800; line-height: 1.05; color: var(--gold); letter-spacing: -0.01em; }
+.layout-vertical .countdown-value { font-size: calc(var(--u) * 116); }
+.layout-horizontal .countdown-value { font-size: calc(var(--u) * 118); }
+
+/* ---------- Zelena traka (pozdrav, obavještenja, hadisi) ---------- */
+.banner {
+  grid-area: banner;
+  position: relative;
+  background: var(--green-bar);
+  color: #fff;
+  border-radius: calc(var(--u) * 22);
+  box-shadow: var(--shadow);
+  padding: calc(var(--u) * 18) calc(var(--u) * 40);
+  min-height: calc(var(--u) * 128);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.banner.is-empty { visibility: hidden; }
+.banner-body { animation: fadeIn 0.8s ease; max-width: 100%; }
+.banner-label {
+  font-size: calc(var(--u) * 20);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--banner-accent);
+  margin-bottom: calc(var(--u) * 6);
+}
+.banner-text {
+  margin: 0;
+  font-size: calc(var(--u) * 42);
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: pre-line;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.banner-content .banner-text {
+  font-family: "Lora Variable", Lora, Georgia, serif;
+  font-style: italic;
+  font-size: calc(var(--u) * 40);
+}
+.banner-content .banner-text::before { content: "\201E"; }
+.banner-content .banner-text::after { content: "\201C"; }
+.banner-source { margin: calc(var(--u) * 6) 0 0; font-size: calc(var(--u) * 24); color: var(--banner-accent); }
+.banner-segments { display: flex; gap: calc(var(--u) * 8); margin-top: calc(var(--u) * 12); }
+.seg { width: calc(var(--u) * 56); height: calc(var(--u) * 5); border-radius: 999px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+.seg > span { display: block; height: 100%; background: #fff; border-radius: inherit; transform-origin: left center; }
+.seg.on > span { transition: transform 1s linear; }
+.layout-vertical .banner-text { font-size: calc(var(--u) * 40); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(calc(var(--u) * 10)); } to { opacity: 1; transform: none; } }
+
+/* ---------- Ramazan ---------- */
+.ramadan {
+  grid-area: ramadan;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 10) calc(var(--u) * 32);
+  font-size: calc(var(--u) * 28);
+  color: var(--muted);
+  padding: calc(var(--u) * 12) calc(var(--u) * 20) calc(var(--u) * 12) calc(var(--u) * 12);
+  border-color: var(--gold);
+}
+.ramadan b { font-weight: 700; color: var(--text); }
+.ramadan-title {
+  color: #fff;
+  background: var(--gold-bar);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: calc(var(--u) * 22);
+  padding: calc(var(--u) * 8) calc(var(--u) * 22);
+  border-radius: calc(var(--u) * 12);
+}
+.ramadan-count { margin-left: auto; display: inline-flex; align-items: baseline; gap: calc(var(--u) * 12); color: var(--text); font-weight: 600; }
+.ramadan-count-value { color: var(--gold); font-weight: 800; font-size: calc(var(--u) * 40); }
+.layout-vertical .ramadan { justify-content: center; }
+.layout-vertical .ramadan-count { margin-left: 0; }
+
+/* ---------- Zatamnjenje tokom namaza ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: radial-gradient(ellipse at 50% 40%, #0b0d0b 0%, #030403 70%);
+  color: #8a8a80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: fadeIn 1.5s ease;
+}
+.overlay-logo { height: calc(var(--u) * 120); width: auto; opacity: 0.35; color: #3f6b52; margin-bottom: calc(var(--u) * 30); }
+.overlay-name { font-size: calc(var(--u) * 40); letter-spacing: 0.22em; text-transform: uppercase; color: #6f6448; font-weight: 600; }
+.overlay-title { font-size: calc(var(--u) * 92); font-weight: 600; margin-top: calc(var(--u) * 16); }
+.overlay-clock { font-size: calc(var(--u) * 120); font-weight: 600; margin-top: calc(var(--u) * 24); color: #5b5a53; }
+.overlay-note {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 16);
+  font-size: calc(var(--u) * 32);
+  margin-top: calc(var(--u) * 34);
+  color: #67655c;
+  border: calc(var(--u) * 2) solid #20201c;
+  border-radius: 999px;
+  padding: calc(var(--u) * 12) calc(var(--u) * 32);
+}
+.overlay-icon { width: calc(var(--u) * 34); height: calc(var(--u) * 34); }
+
+/* ---------- Postavke ---------- */
+.settings-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(calc(var(--u) * 6));
+  backdrop-filter: blur(calc(var(--u) * 6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: auto;
+}
+.settings {
+  width: min(92%, calc(var(--u) * 1200));
+  max-height: 92%;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  border: calc(var(--u) * 2) solid var(--card-border);
+  border-radius: calc(var(--u) * 28);
+  padding: calc(var(--u) * 36) calc(var(--u) * 44);
+  font-size: calc(var(--u) * 26);
+  box-shadow: 0 calc(var(--u) * 40) calc(var(--u) * 100) rgba(0, 0, 0, 0.5);
+}
+.settings h2 { margin: 0 0 calc(var(--u) * 20); font-size: calc(var(--u) * 42); letter-spacing: -0.01em; }
+.settings fieldset {
+  border: calc(var(--u) * 2) solid var(--card-border);
+  border-radius: calc(var(--u) * 18);
+  margin: 0 0 calc(var(--u) * 22);
+  padding: calc(var(--u) * 14) calc(var(--u) * 24) calc(var(--u) * 20);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 14) calc(var(--u) * 24);
+}
+.settings legend { color: var(--accent); font-weight: 700; padding: 0 calc(var(--u) * 10); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85em; }
+.settings label { display: flex; flex-direction: column; gap: calc(var(--u) * 6); color: var(--muted); }
+.settings label.check { flex-direction: row; align-items: center; gap: calc(var(--u) * 12); color: var(--text); }
+.settings label:has(textarea) { grid-column: 1 / -1; }
+.settings code { font-size: 0.85em; color: var(--accent); }
+.settings input, .settings select, .settings textarea, .settings button {
+  font: inherit;
+  color: var(--text);
+  background: var(--card-solid);
+  border: calc(var(--u) * 2) solid var(--card-border);
+  border-radius: calc(var(--u) * 12);
+  padding: calc(var(--u) * 10) calc(var(--u) * 14);
+}
+.settings input[type="checkbox"] { width: calc(var(--u) * 30); height: calc(var(--u) * 30); accent-color: var(--accent); }
+.settings select option { color: #111; }
+.settings textarea { resize: vertical; line-height: 1.4; }
+.settings :focus { outline: calc(var(--u) * 4) solid var(--accent); outline-offset: calc(var(--u) * 2); }
+.settings .row { display: flex; gap: calc(var(--u) * 10); }
+.settings .row input:first-child { width: calc(var(--u) * 130); flex: none; }
+.settings .row input:last-child { flex: 1; }
+.offsets { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(var(--u) * 12); }
+.offsets-title { grid-column: 1 / -1; color: var(--text); }
+.offsets label, .offsets input { min-width: 0; }
+.settings { overflow-x: hidden; }
+.settings .field-hint { font-size: 0.8em; color: var(--muted); line-height: 1.35; }
+.settings .field-error { font-size: 0.8em; color: var(--error); font-weight: 600; line-height: 1.35; }
+.settings [aria-invalid="true"] { border-color: var(--error); }
+.settings .field-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8em;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-left: calc(var(--u) * 4) solid var(--accent);
+  border-radius: calc(var(--u) * 8);
+  padding: calc(var(--u) * 10) calc(var(--u) * 16);
+}
+.settings-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+.settings-actions { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 16); }
+.settings-actions button { cursor: pointer; padding: calc(var(--u) * 14) calc(var(--u) * 26); font-weight: 600; }
+.settings-actions .primary { background: var(--current-solid); color: var(--current-text); border-color: var(--current-solid); }
+.settings-actions .danger { margin-left: auto; color: var(--error); }
+
+.layout-vertical .settings fieldset { grid-template-columns: 1fr; }
+.layout-vertical .offsets { grid-template-columns: repeat(3, 1fr); }

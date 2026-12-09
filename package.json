@@ -1,0 +1,22 @@
+{
+  "name": "tv-vaktija",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "@fontsource-variable/lora": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource/amiri": "^5.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^8.4.1"
+  }
+}

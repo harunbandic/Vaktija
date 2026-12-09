@@ -1,0 +1,75 @@
+[     188ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:17132
+[     332ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/1' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     333ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/1:1
+[     333ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/3' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     333ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/3:1
+[     335ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/2' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     335ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/2:1
+[     336ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/6' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     336ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/6:1
+[     336ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2026/12' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     336ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2026/12:1
+[     336ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/4' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     337ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/4:1
+[     337ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/5' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     337ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/5:1
+[     337ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/8' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     338ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/8:1
+[     338ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/7' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     338ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/7:1
+[     338ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/9' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     339ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/9:1
+[     339ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/11' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     339ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/11:1
+[     339ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/10' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[     339ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/10:1
+[    6654ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:17132
+[    6747ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/1' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6748ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/1:1
+[    6749ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/4' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6749ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/4:1
+[    6751ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2026/12' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6752ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2026/12:1
+[    6757ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/2' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6757ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/2:1
+[    6757ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/5' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6757ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/5:1
+[    6758ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/3' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6758ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/3:1
+[    6758ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/6' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6758ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/6:1
+[    6759ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/8' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6759ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/8:1
+[    6763ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/9' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6764ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/9:1
+[    6766ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/7' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6767ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/7:1
+[    6767ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/11' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6767ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/11:1
+[    6769ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/10' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    6769ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/10:1
+[    7371ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom-C82kRs59.js?v=bb4a2435:17132
+[    7456ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/1' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7456ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/1:1
+[    7458ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2026/12' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7459ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2026/12:1
+[    7477ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/4' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7477ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/4:1
+[    7488ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/2' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7489ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/2:1
+[    7489ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/11' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7489ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/11:1
+[    7489ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/6' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7489ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/6:1
+[    7489ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/3' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7489ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/3:1
+[    7490ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/9' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7490ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/9:1
+[    7490ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/10' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7490ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/10:1
+[    7490ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/8' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7491ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/8:1
+[    7491ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/5' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7491ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/5:1
+[    7492ms] [ERROR] Access to fetch at 'https://api.vaktija.ba/vaktija/v1/77/2027/7' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5173/?t=2026-12-08T10:05:1
+[    7492ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://api.vaktija.ba/vaktija/v1/77/2027/7:1

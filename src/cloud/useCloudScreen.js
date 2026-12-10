@@ -44,7 +44,10 @@ export function useCloudScreen(localConfig) {
   const [rtReady, setRtReady] = useState(false);
 
   const update = useCallback((patch) => {
-    const next = { ...stateRef.current, ...patch };
+    const cur = stateRef.current;
+    // Ništa se nije promijenilo: ne crtaj ekran ponovo i ne piši u localStorage
+    if (Object.keys(patch).every((k) => JSON.stringify(cur[k]) === JSON.stringify(patch[k]))) return;
+    const next = { ...cur, ...patch };
     stateRef.current = next;
     const { status, error, ...persist } = next; // eslint-disable-line no-unused-vars
     saveCache(persist);
@@ -75,7 +78,7 @@ export function useCloudScreen(localConfig) {
     }
   }, [update]);
 
-  const runSync = useCallback(async () => {
+  const runSync = useCallback(async (retried = false) => {
     const sb = getScreenClient();
     if (!sb) return;
     let { data: { session } } = await sb.auth.getSession();
@@ -96,6 +99,13 @@ export function useCloudScreen(localConfig) {
       p_local_config: localRef.current,
       p_app_version: pkg.version,
     });
+    // Korisnik ovog TV-a je obrisan u Supabase-u (stara sesija više ne važi):
+    // odjavi se i registruj ponovo, TV dobija novi kod
+    if (error && error.code === '23503' && !retried) {
+      await sb.auth.signOut({ scope: 'local' });
+      rtTokenRef.current = null;
+      return runSync(true);
+    }
     if (error) throw error;
     const s = stateRef.current;
     const patch = {
@@ -155,10 +165,23 @@ export function useCloudScreen(localConfig) {
   useEffect(() => {
     const sb = getScreenClient();
     if (!sb || !screenId || !rtReady) return undefined;
+    // Svaka sinhronizacija upiše "zadnji put viđen" u red ovog ekrana i to stigne nazad kao
+    // promjena. Reaguj samo kad se promijenilo nešto što TV prikazuje, inače bi se vrtio u krug.
+    const onScreen = (payload) => {
+      const row = payload.new || {};
+      const s = stateRef.current;
+      const changed =
+        payload.eventType !== 'UPDATE' ||
+        (row.dzemat_id ?? null) !== (s.dzematId ?? null) ||
+        (row.pair_code ?? null) !== (s.pairCode ?? null) ||
+        (row.name ?? null) !== (s.screenName ?? null) ||
+        (!s.pendingOverrides && JSON.stringify(row.overrides || {}) !== JSON.stringify(s.overrides || {}));
+      if (changed) sync();
+    };
     let channel = sb.channel(channelName(`screen-${screenId}`)).on(
       'postgres_changes',
       { event: '*', schema: 'public', table: 'screens', filter: `id=eq.${screenId}` },
-      () => sync(),
+      onScreen,
     );
     if (dzematId) {
       channel = channel.on(

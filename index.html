@@ -8,6 +8,31 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Ako se aplikacija uopće ne pokrene (npr. stari preglednik na TV-u), prikaži grešku umjesto crnog ekrana
+      (function () {
+        var errors = [];
+        function show() {
+          var root = document.getElementById('root');
+          if (!root || root.children.length) return;
+          root.innerHTML =
+            '<div style="padding:40px;color:#fff;background:#111;font:20px/1.4 sans-serif;min-height:100vh;box-sizing:border-box">' +
+            '<h1 style="margin:0 0 16px">Aplikacija se nije pokrenula</h1>' +
+            '<p>Pošaljite fotografiju ovog ekrana.</p><pre style="white-space:pre-wrap;color:#f99"></pre>' +
+            '<p style="opacity:.6"></p></div>';
+          root.querySelector('pre').textContent = errors.join('\n\n') || 'Nema poruke o grešci.';
+          root.querySelectorAll('p')[1].textContent = navigator.userAgent;
+        }
+        window.addEventListener('error', function (e) {
+          errors.push((e.message || 'Greška') + (e.filename ? ' @ ' + e.filename + ':' + e.lineno : ''));
+          setTimeout(show, 500);
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          errors.push('Promise: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason));
+        });
+        setTimeout(show, 15000);
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

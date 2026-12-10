@@ -157,8 +157,9 @@ export function activePrayerWindow(now, schedule, config) {
   else windows.push({ key: 'podne', start: podne.minutes + delay, dur });
   windows.push({ key: 'ikindija', start: ikindija.minutes + delay, dur });
   windows.push({ key: 'aksam', start: aksam.minutes + delay, dur });
-  // U ramazanu se jacija klanja zajedno s teravijom, pa zatamnjenje počinje u vrijeme teravije
-  if (jacija.teravija) {
+  // U ramazanu se ekran zatamni za teraviju (s njom se klanja i jacija), a ne u vrijeme jacije –
+  // bez obzira na to piše li u tabeli "Teravija" ili "Jacija".
+  if (jacija.teravijaMinutes != null) {
     windows.push({ key: 'teravija', start: jacija.teravijaMinutes, dur: Number(pd.teravijaDuration) || 60 });
   } else {
     windows.push({ key: 'jacija', start: jacija.minutes + delay, dur });

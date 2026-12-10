@@ -482,6 +482,30 @@ body {
 /* polje otvoreno za uređivanje (OK na daljinskom ili klik) */
 .settings .editing { border-color: var(--accent); background: var(--card-border); outline-style: dashed; }
 .settings-help { margin: calc(var(--u) * -8) 0 calc(var(--u) * 20);font-size: 0.8em; color: var(--muted); line-height: 1.35; }
+/* veza s admin panelom (kod za povezivanje) */
+.cloud-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 24);
+  margin: 0 0 calc(var(--u) * 22);
+  padding: calc(var(--u) * 16) calc(var(--u) * 24);
+  border-radius: calc(var(--u) * 18);
+  background: var(--accent-soft);
+  border: calc(var(--u) * 2) solid var(--accent);
+}
+.cloud-title { font-weight: 700; color: var(--accent); }
+.cloud-text { font-size: 0.85em; color: var(--text); line-height: 1.4; margin-top: calc(var(--u) * 4); }
+.cloud-code {
+  flex: none;
+  font-size: calc(var(--u) * 64);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.settings .cloud-box button { flex: none; cursor: pointer; font-weight: 600; }
+.settings .cloud-box button.danger { color: var(--error); border-color: var(--error); }
 .settings .row { display: flex; gap: calc(var(--u) * 10); }
 .settings .row input:first-child { width: calc(var(--u) * 130); flex: none; }
 .settings .row input:last-child { flex: 1; }

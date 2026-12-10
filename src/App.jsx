@@ -18,7 +18,7 @@ import SettingsPanel from './components/SettingsPanel.jsx';
 const OPEN_KEYS = ['Enter', 'ContextMenu', 's', 'S'];
 
 export default function App() {
-  const { config, setConfig, resetConfig } = useConfig();
+  const { config, setConfig, resetConfig, cloud } = useConfig();
   const now = useNow();
   const vp = useViewport();
   const vaktija = useVaktija(config.locationId, now);
@@ -91,6 +91,7 @@ export default function App() {
         <SettingsPanel
           config={config}
           now={now}
+          cloud={cloud}
           onSave={(c) => {
             setConfig(c);
             setSettingsOpen(false);

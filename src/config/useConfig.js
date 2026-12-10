@@ -1,10 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DEFAULT_CONFIG } from './defaultConfig.js';
+import { useCloudScreen } from '../cloud/useCloudScreen.js';
 
 const KEY = 'tvv:config';
 
 // Spaja sačuvanu konfiguraciju sa zadanom, tako da nova polja iz novih verzija ne nedostaju.
-function merge(saved) {
+export function merge(saved) {
   const out = { ...DEFAULT_CONFIG };
   if (!saved || typeof saved !== 'object') return out;
   for (const k of Object.keys(DEFAULT_CONFIG)) {
@@ -28,27 +29,74 @@ function load() {
   }
 }
 
-export function useConfig() {
-  const [config, setState] = useState(load);
+function store(config) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(config));
+  } catch {
+    /* npr. privatni način rada – nastavi bez spremanja */
+  }
+}
 
-  const setConfig = useCallback((next) => {
-    const merged = merge(next);
-    setState(merged);
-    try {
-      localStorage.setItem(KEY, JSON.stringify(merged));
-    } catch {
-      /* npr. privatni način rada – nastavi bez spremanja */
+// Postavke TV-a. Dok TV nije povezan s džematom (admin panel), važe lokalne postavke.
+// Kad je povezan, važe postavke džemata + orijentacija/rotacija ovog ekrana, a izmjene na
+// TV-u idu na server (važi zadnja sačuvana promjena, s TV-a ili iz panela).
+export function useConfig() {
+  const [local, setLocal] = useState(load);
+  const cloud = useCloudScreen(local);
+
+  const cloudConfig = useMemo(
+    () => (cloud.paired ? merge({ ...cloud.config, ...cloud.overrides }) : null),
+    [cloud.paired, cloud.config, cloud.overrides],
+  );
+
+  // Dok je povezan, zadnje postavke džemata se čuvaju i lokalno: ako se TV odspoji,
+  // ekran ostaje isti umjesto da se vrati na stare lokalne postavke.
+  const cloudJson = cloudConfig ? JSON.stringify(cloudConfig) : null;
+  useEffect(() => {
+    if (!cloudJson) return;
+    const c = JSON.parse(cloudJson);
+    store(c);
+    setLocal(c);
+  }, [cloudJson]);
+
+  const { paired, saveConfig, sync } = cloud;
+
+  // Nepovezan TV javlja svoje postavke serveru, da ih admin može preuzeti pri povezivanju
+  const localJson = JSON.stringify(local);
+  const firstLocal = useRef(true);
+  useEffect(() => {
+    if (firstLocal.current) {
+      firstLocal.current = false; // pri pokretanju se ionako sinhronizuje
+      return;
     }
-  }, []);
+    if (!paired) sync();
+  }, [localJson]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const setConfig = useCallback(
+    (next) => {
+      const merged = merge(next);
+      if (paired) {
+        saveConfig(merged);
+      } else {
+        store(merged);
+        setLocal(merged);
+      }
+    },
+    [paired, saveConfig],
+  );
 
   const resetConfig = useCallback(() => {
+    if (paired) {
+      saveConfig({ ...DEFAULT_CONFIG });
+      return;
+    }
     try {
       localStorage.removeItem(KEY);
     } catch {
       /* ignore */
     }
-    setState({ ...DEFAULT_CONFIG });
-  }, []);
+    setLocal({ ...DEFAULT_CONFIG });
+  }, [paired, saveConfig]);
 
-  return { config, setConfig, resetConfig };
+  return { config: cloudConfig || local, setConfig, resetConfig, cloud };
 }

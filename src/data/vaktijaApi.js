@@ -24,10 +24,32 @@ async function getJson(url, timeoutMs = 10000) {
   }
 }
 
+const LOCATIONS_KEY = 'tvv:lokacije';
+const LOCATIONS_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+
+// Lista lokacija se rijetko mijenja: čuva se 7 dana, da se vaktija.ba ne opterećuje
+// (API ograničava broj zahtjeva i privremeno blokira preglednik koji ih šalje previše).
 export async function fetchLocations() {
-  const data = await getJson(`${API}/lokacije`);
-  if (!Array.isArray(data)) throw new Error('Neočekivan format lokacija');
-  return data;
+  let cached = null;
+  try {
+    cached = JSON.parse(localStorage.getItem(LOCATIONS_KEY));
+  } catch {
+    /* ignore */
+  }
+  if (cached?.list?.length && Date.now() - cached.fetchedAt < LOCATIONS_MAX_AGE) return cached.list;
+  try {
+    const data = await getJson(`${API}/lokacije`);
+    if (!Array.isArray(data)) throw new Error('Neočekivan format lokacija');
+    try {
+      localStorage.setItem(LOCATIONS_KEY, JSON.stringify({ fetchedAt: Date.now(), list: data }));
+    } catch {
+      /* ignore */
+    }
+    return data;
+  } catch (e) {
+    if (cached?.list?.length) return cached.list; // bolje stara lista nego nikakva
+    throw e;
+  }
 }
 
 export async function fetchMonth(id, year, month) {

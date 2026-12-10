@@ -63,7 +63,8 @@ postavkama). Ramazanski mod se uključuje sam prema hidžretskom datumu, ili ru�
 - **Strelice gore/dolje** pomjeraju kroz polja, **Back / Esc** zatvara
 - **Vrati zadano** u postavkama vraća vrijednosti iz `defaultConfig.js` (spremljene postavke inače
   imaju prednost nad zadanim)
-- Postavke se čuvaju na uređaju (localStorage). U fazi 3 ih šalje web admin panel.
+- Postavke se čuvaju na uređaju (localStorage). Kad je TV povezan s web admin panelom (faza 3),
+  važe postavke džemata, a izmjene na TV-u se šalju na server.
 
 ## Struktura
 
@@ -71,7 +72,10 @@ postavkama). Ramazanski mod se uključuje sam prema hidžretskom datumu, ili ru�
 src/
   App.jsx                  glavni ekran: raspored, tema, skaliranje, rotacija
   config/defaultConfig.js  sve postavke jednog ekrana (ovo kasnije dolazi iz admin panela)
-  config/useConfig.js      čitanje/spremanje postavki
+  config/useConfig.js      čitanje/spremanje postavki (lokalno ili postavke džemata s servera)
+  cloud/useCloudScreen.js  TV u Supabase-u: kod za povezivanje, postavke džemata uživo, rad bez interneta
+  lib/supabase.js          Supabase klijenti (TV i admin imaju odvojene sesije)
+  admin/                   web admin panel (admin.html): prijava, džemati, postavke, ekrani
   data/vaktijaApi.js       vaktija.ba API + keš (12 mjeseci unaprijed)
   data/useVaktija.js       vakti za danas/sutra, sinhronizacija svakih 6h i kad se vrati internet
   data/bundled.js          rezervni podaci ako uređaj nikad nije bio online
@@ -80,7 +84,8 @@ src/
   lib/dates.js             gregorijanski i hidžretski datum, odbrojavanje
   lib/i18n.js              bosanski, engleski, njemački
   components/              Header, ClockBlock, DateCards, PrayerTable, Countdown, Banner,
-                           PrayerOverlay, SettingsPanel
+                           PrayerOverlay, SettingsPanel (TV), SettingsForm (TV i web panel)
+supabase/migrations/       baza: tabele, pravila pristupa (RLS) i funkcije
 ```
 
 Sve mjere u CSS-u (`src/styles.css`) su u "pikselima" dizajna 1920x1080 / 1080x1920
@@ -124,8 +129,37 @@ provjerite tačnost sata i postavite vremensku zonu uređaja na *Europe/Sarajevo
   poljem "Korekcija hidžretskog datuma".
 - **Brend:** koristite vlastiti naziv, logo i izgled.
 
+## Faza 3: web admin panel (Supabase)
+
+Postavke svih ekrana džemata mijenjaju se preko weba (laptop ili mobitel), na adresi `/admin`.
+Svaki džemat pravi svoj nalog i vidi samo svoje ekrane i postavke.
+
+**Kako radi:**
+
+- TV se pri pokretanju prijavi kao anonimni korisnik i dobije **kod za povezivanje** (OK na
+  daljinskom → vrh postavki).
+- U panelu: **Ekrani → Poveži novi ekran** → upišite kod. Kvačica „Preuzmi postavke s ovog TV-a”
+  postavke tog TV-a pretvara u postavke džemata.
+- Promjena u panelu se na TV-u vidi za nekoliko sekundi (Realtime); TV se uz to javlja svakih
+  5 minuta (zato panel zna je li ekran upaljen).
+- Bez interneta TV radi sa zadnjim postavkama. Izmjene napravljene na TV-u šalju se kad se
+  internet vrati; ako je neko u međuvremenu sačuvao iz panela, važi verzija iz panela.
+- Orijentacija i rotacija se podešavaju po ekranu (Ekrani), sve ostalo za cijeli džemat.
+
+**Podešavanje (jednom):**
+
+1. Supabase projekat; URL i *publishable* ključ upisati u `.env` (ključ je javan; secret ključ
+   nikad ne ide u aplikaciju).
+2. Supabase → SQL Editor → pokrenuti `supabase/migrations/0001_init.sql`.
+3. Authentication → Sign In / Providers: uključiti **Anonymous sign-ins**, a kod Email-a
+   isključiti **Confirm email** dok se ne podesi vlastiti SMTP (ugrađeni Supabase email šalje
+   samo članovima tima, 2 poruke na sat; bez SMTP-a ne radi ni „Zaboravljena lozinka”).
+4. Vercel: importovati GitHub repo (postavke su u `vercel.json`); dobijeni URL upisati u
+   Supabase → Authentication → URL Configuration → Site URL.
+
+Lokalno: `npm run dev` → TV na `http://localhost:5173/`, panel na `http://localhost:5173/admin.html`.
+
 ## Sljedeće faze
 
-3. Backend (Supabase) + web admin panel (Next.js): uparivanje ekrana kodom, postavke i obavještenja
-   na daljinu, više ekrana po džematu, promjene uživo (Realtime).
-4. Logo i pozadina džemata, praćenje da li je ekran online, ažuriranje aplikacije na daljinu.
+4. Logo i pozadina džemata (Supabase Storage), više admina po džematu, vlastiti SMTP za emailove,
+   ažuriranje aplikacije na daljinu.

@@ -58,6 +58,7 @@ export const ARABIC = {
   aksam: 'المغرب',
   jacija: 'العشاء',
   dzuma: 'الجمعة',
+  teravija: 'التراويح',
 };
 
 // Logo iz foldera public/ (radi i kad se build učita iz lokalnog foldera, zbog base: './').

@@ -1,7 +1,15 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BUNDLED } from '../data/bundled.js';
 import { fetchLocations, loadCache, monthKey } from '../data/vaktijaApi.js';
-import { KEYS, SABAH_MIN_BEFORE_SUNRISE as MIN, fmtHM, isSummerTime, parseHM, resolveSabah } from '../lib/schedule.js';
+import {
+  KEYS,
+  SABAH_MIN_BEFORE_SUNRISE as MIN,
+  fmtHM,
+  isSummerTime,
+  parseHM,
+  resolveSabah,
+  resolveTeravija,
+} from '../lib/schedule.js';
 
 // Lokalni panel za postavke na samom TV-u (daljinski: strelice gore/dolje, OK, Back).
 // U sljedećoj fazi istu konfiguraciju šalje web admin panel.
@@ -19,17 +27,19 @@ const fmtDate = (d) => `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}.
 // Provjera sabaha u džamiji prema vaktiji odabrane lokacije (keš s interneta + ugrađeni podaci).
 // Danas: sabah mora biti između zore i (izlazak sunca − 20 min), inače se ne može sačuvati.
 // Za naredne dane javlja kad će se fiksno vrijeme automatski pomjeriti jer izlazak dolazi ranije.
-function checkSabah(draft, now) {
+// Vakti (u minutama, s korekcijama) odabrane lokacije za dati dan; null ako nema podataka.
+function makeDayTimes(draft) {
   const months = { ...(BUNDLED[draft.locationId] || {}), ...loadCache(draft.locationId).months };
   const offs = draft.offsets || {};
-  const dayTimes = (d) => {
+  return (d) => {
     const v = months[monthKey(d.getFullYear(), d.getMonth() + 1)]?.[d.getDate() - 1];
     if (!v) return null;
-    return {
-      zora: parseHM(v[0]) + (Number(offs.zora) || 0),
-      izlazak: parseHM(v[1]) + (Number(offs.izlazak) || 0),
-    };
+    return Object.fromEntries(KEYS.map((k, i) => [k, parseHM(v[i]) + (Number(offs[k]) || 0)]));
   };
+}
+
+function checkSabah(draft, now) {
+  const dayTimes = makeDayTimes(draft);
   const s = draft.sabah || {};
   const res = { error: null, today: dayTimes(now), adjusted: null };
 
@@ -237,6 +247,15 @@ export default function SettingsPanel({ config, now, onSave, onReset, onSync, on
   const sabahError = sabahCheck.error;
   const today = sabahCheck.today;
 
+  // Primjer za danas: kad bi teravija bila po trenutnim postavkama
+  const teravijaToday = useMemo(() => {
+    const d = makeDayTimes(draft)(openedAt);
+    if (!d) return null;
+    const r = resolveTeravija(draft.ramadan, d.aksam, d.jacija);
+    return r && { ...r, aksam: d.aksam, jacija: d.jacija };
+  }, [draft.ramadan, draft.offsets, draft.locationId, openedAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  const teravijaFrom = draft.ramadan.teravijaFrom || 'aksam';
+
   const save = () => {
     if (sabahError) return;
     onSave({ ...draft, notices: textToNotices(noticesText), content: textToContent(contentText) });
@@ -428,14 +447,50 @@ export default function SettingsPanel({ config, now, onSave, onReset, onSync, on
               <option value="off">Isključen</option>
             </select>
           </label>
-          <label>
-            Teravija (minuta nakon jacije)
+          <label className="check">
             <input
-              type="number"
-              value={draft.ramadan.teravijaOffset}
-              onChange={(e) => set('ramadan.teravijaOffset', Number(e.target.value))}
+              type="checkbox"
+              checked={draft.ramadan.showTeravija !== false}
+              onChange={(e) => set('ramadan.showTeravija', e.target.checked)}
             />
+            U ramazanu umjesto jacije prikaži teraviju
           </label>
+          <label>
+            Vrijeme teravije
+            <select value={teravijaFrom} onChange={(e) => set('ramadan.teravijaFrom', e.target.value)}>
+              <option value="aksam">X minuta nakon akšama</option>
+              <option value="jacija">X minuta nakon jacije</option>
+              <option value="fixed">Fiksno vrijeme</option>
+            </select>
+          </label>
+          {teravijaFrom === 'fixed' ? (
+            <label>
+              Teravija u
+              <input
+                type="time"
+                value={draft.ramadan.teravijaFixed || ''}
+                onChange={(e) => set('ramadan.teravijaFixed', e.target.value)}
+              />
+            </label>
+          ) : (
+            <label>
+              Minuta nakon {teravijaFrom === 'jacija' ? 'jacije' : 'akšama'}
+              <input
+                type="number"
+                min="0"
+                value={draft.ramadan.teravijaMinutes}
+                onChange={(e) => set('ramadan.teravijaMinutes', Number(e.target.value))}
+              />
+            </label>
+          )}
+          <p className="field-note">
+            {teravijaToday
+              ? `Po ovim postavkama danas bi teravija bila u ${fmtHM(teravijaToday.minutes)} (akšam ${fmtHM(teravijaToday.aksam)}, jacija ${fmtHM(teravijaToday.jacija)}).`
+              : 'Teravija se računa svaki dan prema vaktiji.'}{' '}
+            {teravijaToday?.adjusted
+              ? 'To je prije jacije, pa se teravija pomjera na vrijeme jacije.'
+              : 'Teravija nikad nije prije jacije – ako bi bila, pomjera se na jaciju.'}
+          </p>
           <label>
             Korekcija hidžretskog datuma (dana)
             <input type="number" min="-2" max="2" value={draft.hijriAdjust} onChange={(e) => set('hijriAdjust', Number(e.target.value))} />
@@ -462,6 +517,14 @@ export default function SettingsPanel({ config, now, onSave, onReset, onSync, on
               type="number"
               value={draft.prayerDim.dzumaDuration}
               onChange={(e) => set('prayerDim.dzumaDuration', Number(e.target.value))}
+            />
+          </label>
+          <label>
+            Trajanje jacije i teravije u ramazanu (min)
+            <input
+              type="number"
+              value={draft.prayerDim.teravijaDuration}
+              onChange={(e) => set('prayerDim.teravijaDuration', Number(e.target.value))}
             />
           </label>
         </fieldset>

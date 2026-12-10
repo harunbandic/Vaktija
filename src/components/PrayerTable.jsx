@@ -22,6 +22,12 @@ export default function PrayerTable({ schedule, t }) {
               name = t.prayers.dzuma;
               time = fmtHM(it.dzumaMinutes);
               sub = `${t.prayers.podne} ${fmtHM(it.minutes)}`;
+            } else if (it.teravija) {
+              // ramazan: umjesto jacije piše teravija, a vrijeme jacije ide ispod
+              key = 'teravija';
+              name = t.prayers.teravija;
+              time = fmtHM(it.teravijaMinutes);
+              sub = `${t.prayers.jacija} ${fmtHM(it.minutes)}`;
             } else if (it.sabahMinutes != null) {
               sub = `${t.sabahInMosque} ${fmtHM(it.sabahMinutes)}`;
             } else if (it.teravijaMinutes != null) {

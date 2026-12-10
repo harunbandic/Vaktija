@@ -38,7 +38,12 @@ export const DEFAULT_CONFIG = {
   // Ramazan
   ramadan: {
     mode: 'auto', // 'auto' (prema hidžretskom datumu) | 'on' | 'off'
-    teravijaOffset: 20, // teravija = jacija + X minuta
+    showTeravija: true, // u tabeli i odbrojavanju umjesto jacije piše teravija
+    // Vrijeme teravije: X minuta nakon akšama ili jacije, ili fiksno vrijeme.
+    // Nikad ranije od jacije – tada se pomjera na jaciju.
+    teravijaFrom: 'aksam', // 'aksam' | 'jacija' | 'fixed'
+    teravijaMinutes: 120,
+    teravijaFixed: '20:00',
   },
 
   // Hidžretski datum: ručna korekcija ±dan da se poklopi s takvimom IZ
@@ -50,6 +55,7 @@ export const DEFAULT_CONFIG = {
     delay: 5, // koliko minuta nakon ezana počinje namaz
     duration: 12, // koliko traje zatamnjenje
     dzumaDuration: 40, // za džumu (hutba + namaz), od vremena džume
+    teravijaDuration: 60, // u ramazanu: jacija i teravija, od vremena teravije
   },
 
   // Obavještenja (start/end: 'YYYY-MM-DD' ili prazno)

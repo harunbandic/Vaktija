@@ -2,7 +2,7 @@ const STRINGS = {
   bs: {
     prayers: {
       zora: 'Zora', izlazak: 'Izlazak sunca', podne: 'Podne', ikindija: 'Ikindija',
-      aksam: 'Akšam', jacija: 'Jacija', dzuma: 'Džuma', sabah: 'Sabah',
+      aksam: 'Akšam', jacija: 'Jacija', dzuma: 'Džuma', sabah: 'Sabah', teravija: 'Teravija',
     },
     until: 'za', // "Podne za 01:12:30"
     inProgress: 'traje',
@@ -37,7 +37,7 @@ const STRINGS = {
   en: {
     prayers: {
       zora: 'Fajr', izlazak: 'Sunrise', podne: 'Dhuhr', ikindija: 'Asr',
-      aksam: 'Maghrib', jacija: 'Isha', dzuma: 'Jumu’ah', sabah: 'Fajr',
+      aksam: 'Maghrib', jacija: 'Isha', dzuma: 'Jumu’ah', sabah: 'Fajr', teravija: 'Tarawih',
     },
     until: 'in',
     inProgress: 'now',
@@ -72,7 +72,7 @@ const STRINGS = {
   de: {
     prayers: {
       zora: 'Fadschr', izlazak: 'Sonnenaufgang', podne: 'Dhuhr', ikindija: 'Asr',
-      aksam: 'Maghrib', jacija: 'Ischa', dzuma: 'Freitagsgebet', sabah: 'Fadschr',
+      aksam: 'Maghrib', jacija: 'Ischa', dzuma: 'Freitagsgebet', sabah: 'Fadschr', teravija: 'Tarawih',
     },
     until: 'in',
     inProgress: 'jetzt',

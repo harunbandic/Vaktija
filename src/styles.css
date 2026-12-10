@@ -101,27 +101,25 @@ body {
 .layout-horizontal {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   /* sat i odbrojavanje dijele preostalu visinu na jednake dijelove (iste dimenzije) */
-  grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+  grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
   column-gap: calc(var(--u) * 30);
   grid-template-areas:
     "header header"
     "clock table"
     "dates table"
     "count table"
-    "ramadan ramadan"
     "banner banner";
 }
 
 /* Uspravno (9:16): kao na takvimu, sve jedno ispod drugog */
 .layout-vertical {
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto auto;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
   gap: calc(var(--u) * 20);
   grid-template-areas:
     "header"
     "clock"
     "dates"
-    "ramadan"
     "table"
     "count"
     "banner";
@@ -397,33 +395,6 @@ body {
 
 @keyframes fadeIn { from { opacity: 0; transform: translateY(calc(var(--u) * 10)); } to { opacity: 1; transform: none; } }
 
-/* ---------- Ramazan ---------- */
-.ramadan {
-  grid-area: ramadan;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: calc(var(--u) * 10) calc(var(--u) * 32);
-  font-size: calc(var(--u) * 28);
-  color: var(--muted);
-  padding: calc(var(--u) * 12) calc(var(--u) * 20) calc(var(--u) * 12) calc(var(--u) * 12);
-  border-color: var(--gold);
-}
-.ramadan b { font-weight: 700; color: var(--text); }
-.ramadan-title {
-  color: #fff;
-  background: var(--gold-bar);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: calc(var(--u) * 22);
-  padding: calc(var(--u) * 8) calc(var(--u) * 22);
-  border-radius: calc(var(--u) * 12);
-}
-.ramadan-count { margin-left: auto; display: inline-flex; align-items: baseline; gap: calc(var(--u) * 12); color: var(--text); font-weight: 600; }
-.ramadan-count-value { color: var(--gold); font-weight: 800; font-size: calc(var(--u) * 40); }
-.layout-vertical .ramadan { justify-content: center; }
-.layout-vertical .ramadan-count { margin-left: 0; }
 
 /* ---------- Zatamnjenje tokom namaza ---------- */
 .overlay {

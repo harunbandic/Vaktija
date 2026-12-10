@@ -46,13 +46,15 @@ Dodajte `?t=` u URL da simulirate vrijeme:
 | URL | Šta vidite |
 | --- | --- |
 | `/?t=2026-12-11T10:30` | zimski petak – DŽUMA-NAMAZ u 12:00 |
-| `/?t=2027-02-12T11:50` | petak kad je podne u 12:05 – džuma u 12:05 (i ramazanska traka) |
+| `/?t=2027-02-12T11:50` | petak kad je podne u 12:05 – džuma u 12:05 (ramazan) |
+| `/?t=2027-02-12T18:50` | ramazan – teravija umjesto jacije, odbrojavanje do teravije |
 | `/?t=2027-07-09T12:30` | ljetni petak – DŽUMA-NAMAZ u 13:00 |
 | `/?t=2026-12-11T12:20` | poslije džume – odbrojavanje do ikindije |
 | `/?t=2026-12-08T13:58` | zatamnjen ekran (ikindija u toku) |
 | `/?t=2026-12-07T23:40` | poslije jacije – odbrojavanje do sutrašnje zore |
 
-Ramazanska traka se pojavljuje sama u ramazanu; ručno se uključuje u postavkama
+U ramazanu tabela umjesto jacije pokazuje teraviju (zadano 2 sata nakon akšama; mijenja se u
+postavkama). Ramazanski mod se uključuje sam prema hidžretskom datumu, ili ručno u postavkama
 (Ramazanski mod = Uključen).
 
 ## Upravljanje
@@ -77,7 +79,7 @@ src/
   lib/schedule.js          trenutni/sljedeći vakat, džuma, sabah u džamiji, teravija, zatamnjenje
   lib/dates.js             gregorijanski i hidžretski datum, odbrojavanje
   lib/i18n.js              bosanski, engleski, njemački
-  components/              Header, ClockBlock, DateCards, PrayerTable, Countdown, Banner, RamadanBar,
+  components/              Header, ClockBlock, DateCards, PrayerTable, Countdown, Banner,
                            PrayerOverlay, SettingsPanel
 ```
 
@@ -85,7 +87,7 @@ Sve mjere u CSS-u (`src/styles.css`) su u "pikselima" dizajna 1920x1080 / 1080x1
 (`calc(var(--u) * N)`), pa izgled isto radi na svakoj veličini i rezoluciji ekrana.
 
 Položeni raspored (16:9): lijevo sat, datumi (gregorijanski i hidžretski) i odbrojavanje – sat i
-odbrojavanje su iste visine; desno tabela namaza; dole ramazanska traka (u ramazanu) i zelena traka.
+odbrojavanje su iste visine; desno tabela namaza; dole zelena traka.
 Uspravni raspored (9:16) slaže sve jedno ispod drugog.
 
 ## Faza 2: pakovanje za Android TV (Capacitor)

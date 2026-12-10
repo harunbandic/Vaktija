@@ -12,7 +12,6 @@ import DateCards from './components/DateCards.jsx';
 import PrayerTable from './components/PrayerTable.jsx';
 import Countdown from './components/Countdown.jsx';
 import Banner from './components/Banner.jsx';
-import RamadanBar from './components/RamadanBar.jsx';
 import PrayerOverlay from './components/PrayerOverlay.jsx';
 import SettingsPanel from './components/SettingsPanel.jsx';
 
@@ -76,7 +75,6 @@ export default function App() {
       <Header config={config} />
       <ClockBlock now={now} config={config} />
       <DateCards now={now} hijri={hijri} t={t} />
-      {isRamadan && schedule && <RamadanBar now={now} schedule={schedule} t={t} />}
       <PrayerTable schedule={schedule} t={t} />
       <Countdown now={now} schedule={schedule} t={t} />
       <Banner

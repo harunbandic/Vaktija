@@ -155,7 +155,8 @@ Svaki džemat pravi svoj nalog i vidi samo svoje ekrane i postavke.
    isključiti **Confirm email** dok se ne podesi vlastiti SMTP (ugrađeni Supabase email šalje
    samo članovima tima, 2 poruke na sat; bez SMTP-a ne radi ni „Zaboravljena lozinka”).
 4. Vercel: importovati GitHub repo (postavke su u `vercel.json`); dobijeni URL upisati u
-   Supabase → Authentication → URL Configuration → Site URL.
+   Supabase → Authentication → URL Configuration → Site URL. Na Vercelu se objavljuje samo
+   panel: glavna adresa (`/`) preusmjerava na `/admin`, a TV prikaz radi samo u APK-u.
 
 Lokalno: `npm run dev` → TV na `http://localhost:5173/`, panel na `http://localhost:5173/admin.html`.
 

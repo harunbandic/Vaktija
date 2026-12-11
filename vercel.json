@@ -3,5 +3,9 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/", "destination": "/admin", "permanent": false },
+    { "source": "/index.html", "destination": "/admin", "permanent": false }
+  ],
   "rewrites": [{ "source": "/admin", "destination": "/admin.html" }]
 }

@@ -115,8 +115,8 @@ U Android Studiju dodajte:
 3. **Ekran uvijek upaljen** – u `MainActivity.onCreate`:
    `getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);`
 4. **Puni ekran** – sakrijte sistemske trake (immersive mode).
-5. **Back dugme** – prvo ide React-u: ako su otvorene postavke, zatvara ih; na glavnom ekranu
-   izlazi iz aplikacije (kao Home).
+5. **Back dugme** – presretnite ga da ne zatvara aplikaciju slučajno (postavke se zatvaraju u React-u).
+   Iz aplikacije se izlazi dugmetom Home.
 
 Testirajte na pravom uređaju (Google TV Streamer, Xiaomi TV Box, Chromecast s Google TV-om).
 Na Android TV-u sat se sinhronizuje preko interneta; ako ekran sedmicama radi bez mreže, sat može

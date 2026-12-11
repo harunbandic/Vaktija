@@ -1,0 +1,112 @@
+/* Obrazac postavki: prozor na TV-u i stranica u panelu za imama. Mjere su u jedinicama --u. */
+
+/* ---------- Postavke ---------- */
+.settings-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(calc(var(--u) * 6));
+  backdrop-filter: blur(calc(var(--u) * 6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: auto;
+}
+.settings {
+  width: min(92%, calc(var(--u) * 1200));
+  max-height: 92%;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  border: calc(var(--u) * 2) solid var(--card-border);
+  border-radius: calc(var(--u) * 28);
+  padding: calc(var(--u) * 36) calc(var(--u) * 44);
+  font-size: calc(var(--u) * 26);
+  box-shadow: 0 calc(var(--u) * 40) calc(var(--u) * 100) rgba(0, 0, 0, 0.5);
+}
+.settings h2 { margin: 0 0 calc(var(--u) * 20); font-size: calc(var(--u) * 42); letter-spacing: -0.01em; }
+.settings fieldset {
+  border: calc(var(--u) * 2) solid var(--card-border);
+  border-radius: calc(var(--u) * 18);
+  margin: 0 0 calc(var(--u) * 22);
+  padding: calc(var(--u) * 14) calc(var(--u) * 24) calc(var(--u) * 20);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 14) calc(var(--u) * 24);
+}
+.settings legend { color: var(--accent); font-weight: 700; padding: 0 calc(var(--u) * 10); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85em; }
+.settings label { display: flex; flex-direction: column; gap: calc(var(--u) * 6); color: var(--muted); }
+.settings label.check { flex-direction: row; align-items: center; gap: calc(var(--u) * 12); color: var(--text); }
+.settings label:has(textarea) { grid-column: 1 / -1; }
+.settings code { font-size: 0.85em; color: var(--accent); }
+.settings input, .settings select, .settings textarea, .settings button {
+  font: inherit;
+  color: var(--text);
+  background: var(--card-solid);
+  border: calc(var(--u) * 2) solid var(--card-border);
+  border-radius: calc(var(--u) * 12);
+  padding: calc(var(--u) * 10) calc(var(--u) * 14);
+}
+.settings input[type="checkbox"] { width: calc(var(--u) * 30); height: calc(var(--u) * 30); accent-color: var(--accent); }
+.settings select option { color: #111; }
+.settings textarea { resize: vertical; line-height: 1.4; }
+.settings :focus { outline: calc(var(--u) * 4) solid var(--accent); outline-offset: calc(var(--u) * 2); }
+/* polje otvoreno za uređivanje (OK na daljinskom ili klik) */
+.settings .editing { border-color: var(--accent); background: var(--card-border); outline-style: dashed; }
+.settings-help { margin: calc(var(--u) * -8) 0 calc(var(--u) * 20);font-size: 0.8em; color: var(--muted); line-height: 1.35; }
+.settings .row { display: flex; gap: calc(var(--u) * 10); }
+.settings .row input:first-child { width: calc(var(--u) * 130); flex: none; }
+.settings .row input:last-child { flex: 1; }
+.offsets { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(var(--u) * 12); }
+.offsets-title { grid-column: 1 / -1; color: var(--text); }
+.offsets label, .offsets input { min-width: 0; }
+.settings { overflow-x: hidden; }
+.settings .field-hint { font-size: 0.8em; color: var(--muted); line-height: 1.35; }
+.settings .field-error { font-size: 0.8em; color: var(--error); font-weight: 600; line-height: 1.35; }
+.settings [aria-invalid="true"] { border-color: var(--error); }
+.settings .field-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8em;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-left: calc(var(--u) * 4) solid var(--accent);
+  border-radius: calc(var(--u) * 8);
+  padding: calc(var(--u) * 10) calc(var(--u) * 16);
+}
+.settings-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+.settings-actions { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 16); }
+.settings-actions button { cursor: pointer; padding: calc(var(--u) * 14) calc(var(--u) * 26); font-weight: 600; }
+.settings-actions .primary { background: var(--current-solid); color: var(--current-text); border-color: var(--current-solid); }
+.settings-actions .danger { margin-left: auto; color: var(--error); }
+
+.layout-vertical .settings fieldset { grid-template-columns: 1fr; }
+.layout-vertical .offsets { grid-template-columns: repeat(3, 1fr); }
+
+/* Povezivanje s panelom za imama (TV) */
+.settings .cloud-connect { display: flex; align-items: flex-start; padding-top: calc(var(--u) * 34); }
+.settings .cloud-connect button,
+.settings .cloud-actions button { cursor: pointer; font-weight: 600; padding: calc(var(--u) * 14) calc(var(--u) * 26); }
+.settings .cloud-connect .primary { background: var(--current-solid); color: var(--current-text); border-color: var(--current-solid); }
+.settings .cloud-connect button:disabled { opacity: 0.45; cursor: not-allowed; }
+.settings .cloud-actions { grid-column: 1 / -1; }
+
+/* Web varijanta (panel za imama): obična stranica umjesto prozora preko ekrana */
+.settings-web {
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+.settings-web input, .settings-web select, .settings-web textarea { cursor: auto; }
+.settings-web button { cursor: pointer; }
+@media (max-width: 720px) {
+  .settings-web fieldset { grid-template-columns: 1fr; }
+  .settings-web .offsets { grid-template-columns: repeat(3, 1fr); }
+}

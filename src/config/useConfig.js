@@ -4,8 +4,26 @@ import { useCloudScreen } from '../cloud/useCloudScreen.js';
 
 const KEY = 'tvv:config';
 
+// Primjeri iz ranijih verzija: obavještenja više ne postoje, a ajet i hadis su sada u
+// zbirci "ajet i hadis dana". Uklanjaju se iz sačuvanih postavki.
+const OLD_EXAMPLES = [
+  'Mekteb za djecu svake subote i nedjelje u 10:00.',
+  'Molimo džematlije da automobile parkiraju na parkingu iza džamije.',
+  'Zaista, uz teškoću je i olakšanje.',
+  'Čistoća je pola vjerovanja.',
+];
+const cleanList = (list) =>
+  (Array.isArray(list) ? list : []).filter((x) => x && x.text && !OLD_EXAMPLES.includes(String(x.text).trim()));
+
 // Spaja sačuvanu konfiguraciju sa zadanom, tako da nova polja iz novih verzija ne nedostaju.
 export function merge(saved) {
+  const out = mergeRaw(saved);
+  out.notices = cleanList(out.notices);
+  out.content = cleanList(out.content);
+  return out;
+}
+
+function mergeRaw(saved) {
   const out = { ...DEFAULT_CONFIG };
   if (!saved || typeof saved !== 'object') return out;
   for (const k of Object.keys(DEFAULT_CONFIG)) {

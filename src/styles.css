@@ -384,6 +384,11 @@ body {
   font-style: italic;
   font-size: calc(var(--u) * 40);
 }
+.banner.is-long .banner-text { font-size: calc(var(--u) * 33); }
+.banner.is-very-long .banner-text { font-size: calc(var(--u) * 28); }
+/* Dugi ajeti se prikazuju cijeli (uspravno trebaju više redova) */
+.banner.is-long .banner-text { -webkit-line-clamp: 4; }
+.banner.is-very-long .banner-text { -webkit-line-clamp: 6; }
 .banner-content .banner-text::before { content: "\201E"; }
 .banner-content .banner-text::after { content: "\201C"; }
 .banner-source { margin: calc(var(--u) * 6) 0 0; font-size: calc(var(--u) * 24); color: var(--banner-accent); }

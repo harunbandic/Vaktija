@@ -79,6 +79,7 @@ src/
   data/vaktijaApi.js       vaktija.ba API + keš (12 mjeseci unaprijed)
   data/useVaktija.js       vakti za danas/sutra, sinhronizacija svakih 6h i kad se vrati internet
   data/bundled.js          rezervni podaci ako uređaj nikad nije bio online
+  data/dailyContent.js     zbirka za "ajet i hadis dana" (svaki dan novi par, prema datumu)
                            (Jablanica: decembar 2026 – novembar 2027)
   lib/schedule.js          trenutni/sljedeći vakat, džuma, sabah u džamiji, teravija, zatamnjenje
   lib/dates.js             gregorijanski i hidžretski datum, odbrojavanje

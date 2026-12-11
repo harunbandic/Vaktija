@@ -4,7 +4,8 @@ import { useNow } from './hooks/useNow.js';
 import { useViewport } from './hooks/useViewport.js';
 import { useVaktija } from './data/useVaktija.js';
 import { getStrings } from './lib/i18n.js';
-import { hijriParts, isoDate } from './lib/dates.js';
+import { hijriParts } from './lib/dates.js';
+import { dailyContent } from './data/dailyContent.js';
 import { activeNotices, activePrayerWindow, buildSchedule } from './lib/schedule.js';
 import Header from './components/Header.jsx';
 import ClockBlock from './components/ClockBlock.jsx';
@@ -46,7 +47,8 @@ export default function App() {
     ? buildSchedule(now, vaktija.today, vaktija.tomorrow, config, isRamadan)
     : null;
   const prayerWindow = activePrayerWindow(now, schedule, config);
-  const notices = activeNotices(config.notices, isoDate(now));
+  const notices = activeNotices(config.notices);
+  const daily = config.dailyVerse ? dailyContent(now) : null;
 
   // Tema: 'auto' = svijetla od izlaska sunca do akšama
   let theme = config.theme;
@@ -81,6 +83,7 @@ export default function App() {
         now={now}
         welcome={config.welcome}
         notices={notices}
+        daily={daily}
         content={config.content}
         rotateSeconds={config.rotateSeconds}
         t={t}

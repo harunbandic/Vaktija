@@ -1,0 +1,58 @@
+/* Boje tema (svijetla / tamna). Koriste ih TV ekran i panel za imama. */
+
+/* ---------- Teme ---------- */
+.theme-light {
+  --bg: #efede6;
+  --text: #2a2b2a;
+  --muted: #5b5e5b;
+  --green: #0f7a43;
+  --green-bar: #0f7a43;
+  --green-soft: rgba(15, 122, 67, 0.13);
+  --gold: #9b8a5f;
+  --gold-text: #7a6a42;
+  --gold-bar: #9b8a5f;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-border: rgba(255, 255, 255, 0.95);
+  --row-line: rgba(0, 0, 0, 0.06);
+  --shadow: 0 calc(var(--u) * 10) calc(var(--u) * 28) calc(var(--u) * -10) rgba(70, 60, 40, 0.28);
+  --banner-accent: #ecdfb6;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23a8a293' stroke-width='1.4'%3E%3Crect x='35' y='35' width='50' height='50'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='13'/%3E%3Cpath d='M0 60h25M95 60h25M60 0v25M60 95v25M0 0l25 25M120 0 95 25M0 120l25-25M120 120 95 95'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-opacity: 0.35;
+  /* za panel postavki */
+  --accent: var(--green);
+  --accent-soft: var(--green-soft);
+  --card-border: rgba(0, 0, 0, 0.1);
+  --card-solid: #ffffff;
+  --current-solid: var(--green);
+  --current-text: #ffffff;
+  --warn: #9a6200;
+  --error: #b3261e;
+  --ok: #0f7a43;
+}
+.theme-dark {
+  --bg: #0a1410;
+  --text: #f1efe8;
+  --muted: #9ca69f;
+  --green: #3fbb7b;
+  --green-bar: #0f6a3b;
+  --green-soft: rgba(63, 187, 123, 0.15);
+  --gold: #d0bb8a;
+  --gold-text: #d0bb8a;
+  --gold-bar: #8c7b52;
+  --surface: rgba(255, 255, 255, 0.055);
+  --surface-border: rgba(255, 255, 255, 0.07);
+  --row-line: rgba(255, 255, 255, 0.07);
+  --shadow: 0 calc(var(--u) * 10) calc(var(--u) * 28) calc(var(--u) * -10) rgba(0, 0, 0, 0.6);
+  --banner-accent: #ecdfb6;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d0bb8a' stroke-width='1.4'%3E%3Crect x='35' y='35' width='50' height='50'/%3E%3Crect x='35' y='35' width='50' height='50' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='13'/%3E%3Cpath d='M0 60h25M95 60h25M60 0v25M60 95v25M0 0l25 25M120 0 95 25M0 120l25-25M120 120 95 95'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-opacity: 0.06;
+  --accent: var(--green);
+  --accent-soft: var(--green-soft);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-solid: #13201a;
+  --current-solid: #0f6a3b;
+  --current-text: #ffffff;
+  --warn: #f0b429;
+  --error: #ff7a6b;
+  --ok: #3fbb7b;
+}

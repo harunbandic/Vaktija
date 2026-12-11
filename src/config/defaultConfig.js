@@ -58,17 +58,14 @@ export const DEFAULT_CONFIG = {
     teravijaDuration: 60, // u ramazanu: jacija i teravija, od vremena teravije
   },
 
-  // Obavještenja (start/end: 'YYYY-MM-DD' ili prazno)
-  notices: [
-    { id: 'n1', text: 'Mekteb za djecu svake subote i nedjelje u 10:00.', start: '', end: '' },
-    { id: 'n2', text: 'Molimo džematlije da automobile parkiraju na parkingu iza džamije.', start: '', end: '' },
-  ],
+  // Obavještenja: [{ id, text }]
+  notices: [],
 
-  // Rotirajući sadržaj (hadisi, ajeti, poruke)
-  content: [
-    { id: 'c1', text: 'Zaista, uz teškoću je i olakšanje.', source: 'Kur’an, El-Inširah, 6' },
-    { id: 'c2', text: 'Čistoća je pola vjerovanja.', source: 'Hadis, Muslim' },
-  ],
+  // Ajet i hadis dana iz ugrađene zbirke (src/data/dailyContent.js), svaki dan novi
+  dailyVerse: true,
+
+  // Vlastite poruke (hadisi, ajeti, poruke) koje se uvijek prikazuju: [{ id, text, source }]
+  content: [],
   rotateSeconds: 12,
 
   // Upozorenje ako uređaj dugo nije sinhronizovao vaktiju

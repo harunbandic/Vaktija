@@ -170,9 +170,7 @@ export function activePrayerWindow(now, schedule, config) {
   return w ? { ...w, endsInMs: (w.start + w.dur - nowMin) * 60000 } : null;
 }
 
-/** Aktivna obavještenja za današnji datum (start/end su 'YYYY-MM-DD' ili prazni). */
-export function activeNotices(notices, todayIso) {
-  return (notices || []).filter(
-    (n) => n.text && (!n.start || todayIso >= n.start) && (!n.end || todayIso <= n.end),
-  );
+/** Obavještenja koja imaju tekst (prikazuju se dok se ne obrišu). */
+export function activeNotices(notices) {
+  return (notices || []).filter((n) => n && n.text && String(n.text).trim());
 }

@@ -69,18 +69,14 @@ function checkSabah(draft, now) {
   return res;
 }
 
-const noticesToText = (list) =>
-  (list || []).map((n) => [n.text, n.start, n.end].filter((x, i) => i === 0 || x).join(' | ')).join('\n');
+const noticesToText = (list) => (list || []).map((n) => n.text).join('\n');
 
 const textToNotices = (text) =>
   text
     .split('\n')
     .map((l) => l.trim())
     .filter(Boolean)
-    .map((line, i) => {
-      const [txt, start = '', end = ''] = line.split('|').map((s) => s.trim());
-      return { id: `n${i + 1}`, text: txt, start, end };
-    });
+    .map((line, i) => ({ id: `n${i + 1}`, text: line }));
 
 const contentToText = (list) =>
   (list || []).map((c) => (c.source ? `${c.text} | ${c.source}` : c.text)).join('\n');
@@ -443,11 +439,15 @@ export default function SettingsForm({
           <textarea rows={2} value={draft.welcome || ''} onChange={(e) => set('welcome', e.target.value)} />
         </label>
         <label>
-          Obavještenja – jedno po redu: <code>tekst | od 2026-12-01 | do 2026-12-31</code>
+          Obavještenja – jedno po redu (prikazuje se dok ga ne obrišete)
           <textarea rows={4} value={noticesText} onChange={(e) => setNoticesText(e.target.value)} />
         </label>
+        <label className="check">
+          <input type="checkbox" checked={draft.dailyVerse !== false} onChange={(e) => set('dailyVerse', e.target.checked)} />
+          Ajet i hadis dana (svaki dan novi, iz ugrađene zbirke)
+        </label>
         <label>
-          Hadisi, ajeti, poruke – jedno po redu: <code>tekst | izvor</code>
+          Vlastite poruke, hadisi, ajeti (dodatno, prikazuju se svaki dan) – jedno po redu: <code>tekst | izvor</code>
           <textarea rows={4} value={contentText} onChange={(e) => setContentText(e.target.value)} />
         </label>
         <label>

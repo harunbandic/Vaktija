@@ -1,12 +1,17 @@
 import React from 'react';
 
-// Zelena traka na dnu: pozdravna poruka, pa obavještenja i hadisi/ajeti naizmjence.
+// Duži tekst se prikazuje manjim slovima da stane u traku
+const LONG_TEXT = 120;
+const VERY_LONG_TEXT = 200;
+
+// Zelena traka na dnu: pozdravna poruka, obavještenja, ajet i hadis dana, pa vlastite poruke.
 // Indeks se računa iz sata, pa svi ekrani istog džemata prikazuju isto u isto vrijeme.
-export default function Banner({ now, welcome, notices, content, rotateSeconds, t }) {
+export default function Banner({ now, welcome, notices, daily, content, rotateSeconds, t }) {
   const items = [
     ...(welcome && welcome.trim() ? [{ id: 'welcome', kind: 'welcome', text: welcome.trim() }] : []),
-    ...notices.map((n) => ({ ...n, kind: 'notice' })),
-    ...(content || []).filter((c) => c.text).map((c) => ({ ...c, kind: 'content' })),
+    ...notices.map((n) => ({ ...n, kind: 'notice', label: t.notice })),
+    ...(daily ? [{ ...daily.ayah, kind: 'content', label: t.ayahOfDay }, { ...daily.hadith, kind: 'content', label: t.hadithOfDay }] : []),
+    ...(content || []).filter((c) => c.text).map((c) => ({ ...c, kind: 'content', label: t.message })),
   ];
   if (items.length === 0) return <section className="banner is-empty" />;
 
@@ -15,18 +20,20 @@ export default function Banner({ now, welcome, notices, content, rotateSeconds, 
   const idx = Math.floor(secs / period) % items.length;
   const frac = (secs % period) / period;
   const item = items[idx];
+  const len = item.kind === 'welcome' ? 0 : item.text.length;
+  const size = len > VERY_LONG_TEXT ? ' is-very-long' : len > LONG_TEXT ? ' is-long' : '';
 
   return (
-    <section className={`banner banner-${item.kind}`}>
+    <section className={`banner banner-${item.kind}${size}`}>
       <div className="banner-body" key={`${item.id}-${idx}`}>
-        {item.kind !== 'welcome' && <div className="banner-label">{item.kind === 'notice' ? t.notice : t.message}</div>}
+        {item.label && <div className="banner-label">{item.label}</div>}
         <p className="banner-text">{item.text}</p>
         {item.source && <p className="banner-source">{item.source}</p>}
       </div>
       {items.length > 1 && (
         <div className="banner-segments">
           {items.map((it, i) => (
-            <span key={it.id || i} className={i === idx ? 'seg on' : 'seg'}>
+            <span key={`${it.id || ''}-${i}`} className={i === idx ? 'seg on' : 'seg'}>
               <span style={{ transform: `scaleX(${i < idx ? 1 : i === idx ? frac : 0})` }} />
             </span>
           ))}

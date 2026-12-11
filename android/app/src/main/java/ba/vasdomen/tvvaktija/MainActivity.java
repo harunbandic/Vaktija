@@ -36,16 +36,23 @@ public class MainActivity extends BridgeActivity {
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
     }
 
-    // Back na daljinskom ne zatvara aplikaciju: šalje se React-u kao Escape
-    // (zatvara postavke ako su otvorene, inače se ništa ne desi).
+    // Back na daljinskom se prvo šalje React-u kao Escape: ako su otvorene postavke,
+    // one ga "potroše" (preventDefault) i zatvore se. Ako ga niko ne potroši, korisnik je
+    // na glavnom ekranu, pa Back izlazi iz aplikacije (kao Home: ostaje u pozadini).
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
-            if (event.getAction() == KeyEvent.ACTION_UP && bridge != null && bridge.getWebView() != null) {
-                bridge.getWebView().evaluateJavascript(
-                        "(document.activeElement || document.body).dispatchEvent("
-                                + "new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));",
-                        null);
+            if (event.getAction() == KeyEvent.ACTION_UP) {
+                if (bridge == null || bridge.getWebView() == null) {
+                    moveTaskToBack(true);
+                } else {
+                    bridge.getWebView().evaluateJavascript(
+                            "(document.activeElement || document.body).dispatchEvent("
+                                    + "new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true}));",
+                            (notHandled) -> {
+                                if ("true".equals(notHandled)) moveTaskToBack(true);
+                            });
+                }
             }
             return true;
         }

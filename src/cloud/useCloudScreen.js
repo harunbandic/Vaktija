@@ -1,6 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { Device } from '@capacitor/device';
 import { channelName, cloudEnabled, getScreenClient, isNetworkError, splitDeviceKeys } from '../lib/supabase.js';
 import pkg from '../../package.json';
+
+// ID uređaja (Android ID): ostaje isti i kad se aplikacija ponovo instalira, pa server po njemu
+// vrati TV-u stari ekran umjesto da traži novi kod. U pregledniku ga nema (null).
+let deviceIdPromise;
+const getDeviceId = () =>
+  (deviceIdPromise ??= Capacitor.isNativePlatform()
+    ? Device.getId().then((d) => d.identifier || null, () => null)
+    : Promise.resolve(null));
 
 // TV kao ekran u Supabase-u (faza 3):
 //  * prvi put se prijavi kao anonimni korisnik i dobije kod za povezivanje
@@ -95,10 +105,13 @@ export function useCloudScreen(localConfig) {
       setRtReady(true);
     }
     await flush(sb);
-    const { data, error } = await sb.rpc('screen_sync', {
-      p_local_config: localRef.current,
-      p_app_version: pkg.version,
-    });
+    const args = { p_local_config: localRef.current, p_app_version: pkg.version };
+    const deviceId = await getDeviceId();
+    let { data, error } = await sb.rpc('screen_sync', deviceId ? { ...args, p_device_id: deviceId } : args);
+    // Baza još nema migraciju 0002 (funkcija bez p_device_id): sinhronizuj kao prije
+    if (error && error.code === 'PGRST202' && deviceId) {
+      ({ data, error } = await sb.rpc('screen_sync', args));
+    }
     // Korisnik ovog TV-a je obrisan u Supabase-u (stara sesija više ne važi):
     // odjavi se i registruj ponovo, TV dobija novi kod
     if (error && error.code === '23503' && !retried) {

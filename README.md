@@ -115,7 +115,8 @@ U Android Studiju dodajte:
 3. **Ekran uvijek upaljen** – u `MainActivity.onCreate`:
    `getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);`
 4. **Puni ekran** – sakrijte sistemske trake (immersive mode).
-5. **Back dugme** – presretnite ga da ne zatvara aplikaciju slučajno (postavke se zatvaraju u React-u).
+5. **Back dugme** – prvo ide React-u: ako su otvorene postavke, zatvara ih; na glavnom ekranu
+   izlazi iz aplikacije (kao Home).
 
 Testirajte na pravom uređaju (Google TV Streamer, Xiaomi TV Box, Chromecast s Google TV-om).
 Na Android TV-u sat se sinhronizuje preko interneta; ako ekran sedmicama radi bez mreže, sat može
@@ -151,7 +152,8 @@ Svaki džemat pravi svoj nalog i vidi samo svoje ekrane i postavke.
 
 1. Supabase projekat; URL i *publishable* ključ upisati u `.env` (ključ je javan; secret ključ
    nikad ne ide u aplikaciju).
-2. Supabase → SQL Editor → pokrenuti `supabase/migrations/0001_init.sql`.
+2. Supabase → SQL Editor → pokrenuti redom `supabase/migrations/0001_init.sql` i
+   `0002_device_id.sql` (TV ostaje povezan i nakon ponovne instalacije aplikacije).
 3. Authentication → Sign In / Providers: uključiti **Anonymous sign-ins**, a kod Email-a
    isključiti **Confirm email** dok se ne podesi vlastiti SMTP (ugrađeni Supabase email šalje
    samo članovima tima, 2 poruke na sat; bez SMTP-a ne radi ni „Zaboravljena lozinka”).

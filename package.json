@@ -11,6 +11,7 @@
   "dependencies": {
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
+    "@capacitor/device": "^8.0.3",
     "@fontsource-variable/lora": "^5.3.1",
     "@fontsource-variable/outfit": "^5.3.1",
     "@fontsource/amiri": "^5.3.1",

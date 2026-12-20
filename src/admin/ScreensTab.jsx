@@ -11,6 +11,17 @@ const fmtSeen = (iso) => {
   return `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}. u ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
 
+// Mali TV koji pokazuje kako je ekran okačen (položeno / uspravno)
+function TvGlyph({ orientation }) {
+  const vertical = orientation === 'vertical';
+  return (
+    <svg className="tv-glyph" viewBox="0 0 40 40" aria-hidden="true">
+      {vertical ? <rect x="12" y="4" width="16" height="27" rx="2" /> : <rect x="4" y="8" width="32" height="20" rx="2" />}
+      <path d={vertical ? 'M16 36h8M20 31v5' : 'M14 34h12M20 28v6'} />
+    </svg>
+  );
+}
+
 function ScreenCard({ screen, onChanged }) {
   const sb = getAdminClient();
   const [name, setName] = useState(screen.name);
@@ -37,6 +48,7 @@ function ScreenCard({ screen, onChanged }) {
   return (
     <div className="admin-card screen-card">
       <div className="screen-head">
+        <TvGlyph orientation={ov.orientation} />
         <form
           className="screen-name"
           onSubmit={(e) => {
@@ -52,7 +64,8 @@ function ScreenCard({ screen, onChanged }) {
           )}
         </form>
         <span className={online ? 'screen-status on' : 'screen-status'}>
-          {online ? '● Upaljen' : screen.last_seen_at ? `Zadnji put viđen ${fmtSeen(screen.last_seen_at)}` : 'Još se nije javio'}
+          <span className="screen-dot" aria-hidden="true" />
+          {online ? 'Upaljen' : 'Ugašen'}
         </span>
       </div>
       <div className="screen-fields">
@@ -77,7 +90,14 @@ function ScreenCard({ screen, onChanged }) {
         </label>
       </div>
       <div className="screen-foot">
-        <span className="admin-muted">{screen.app_version ? `Verzija aplikacije ${screen.app_version}` : ''}</span>
+        <span className="admin-muted">
+          {online
+            ? 'Javio se prije nekoliko minuta'
+            : screen.last_seen_at
+              ? `Zadnji put viđen ${fmtSeen(screen.last_seen_at)}`
+              : 'Još se nije javio'}
+          {screen.app_version ? `, verzija ${screen.app_version}` : ''}
+        </span>
         <button type="button" className="danger" onClick={unpair}>
           Odspoji
         </button>
@@ -101,15 +121,16 @@ function PairForm({ dzematId, isFirst, onPaired }) {
     e.preventDefault();
     setBusy(true);
     setMsg(null);
-    const { error } = await sb.rpc('claim_screen', {
+    const { data, error } = await sb.rpc('claim_screen', {
       p_code: code,
       p_dzemat: dzematId,
       p_name: name.trim() || 'TV',
       p_take_config: take,
     });
     setBusy(false);
-    if (error) {
-      setMsg({ type: 'error', text: error.message });
+    if (error || !data) {
+      // poslije migracije 0003 pogrešan kod vraća null (da se pokušaji mogu brojati)
+      setMsg({ type: 'error', text: error ? error.message : 'Pogrešan kod ili je ekran već povezan.' });
       return;
     }
     setCode('');
@@ -126,14 +147,18 @@ function PairForm({ dzematId, isFirst, onPaired }) {
   return (
     <form className="admin-card pair-form" onSubmit={submit}>
       <h2>Poveži novi ekran</h2>
-      <p className="admin-muted">
-        Na TV-u pritisnite OK na daljinskom da otvorite postavke. Na vrhu piše kod od 6 znakova.
-      </p>
+      <ol className="pair-steps">
+        <li>Upalite TV s aplikacijom TV Vaktija i pritisnite OK na daljinskom.</li>
+        <li>U postavkama na vrhu piše kod od 6 znakova. Upišite ga ovdje.</li>
+      </ol>
       <div className="pair-fields">
         <label>
           Kod s TV-a
           <input
+            className="pair-code"
             required
+            spellCheck={false}
+            maxLength={8}
             autoCapitalize="characters"
             autoComplete="off"
             placeholder="npr. K7M-4QX"
@@ -194,8 +219,11 @@ export default function ScreensTab({ dzematId }) {
   return (
     <div className="screens">
       <PairForm dzematId={dzematId} isFirst={screens.length === 0} onPaired={load} />
+      <h2 className="screens-title">
+        Povezani ekrani <span className="admin-muted">{screens.length}</span>
+      </h2>
       {screens.length === 0 ? (
-        <p className="admin-muted">Još nema povezanih ekrana.</p>
+        <p className="admin-muted screens-empty">Još nema povezanih ekrana. Upišite kod s TV-a iznad i ekran će se pojaviti ovdje.</p>
       ) : (
         screens.map((s) => <ScreenCard key={s.id} screen={s} onChanged={load} />)
       )}

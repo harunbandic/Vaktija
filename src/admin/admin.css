@@ -1,11 +1,20 @@
 /* Web admin panel: koristi boje svijetle teme i stilove obrasca (.settings) iz styles.css,
-   ali kao obična stranica koja se skrola (laptop i mobitel), a ne kao TV ekran. */
+   ali kao obična stranica koja se skrola (laptop i mobitel), a ne kao TV ekran.
+   Isti identitet kao TV: zelena, zlatna, font Outfit, znak polumjeseca. */
 
-html, body, #root { height: auto; min-height: 100%; overflow: auto; background: #efede6; }
+/* skrola cijeli prozor (ne body), inače zaglavlje i traka s dugmadima ne ostaju zalijepljeni */
+html { height: auto; overflow-y: auto; background: #efede6; }
+body, #root { height: auto; min-height: 100%; overflow: visible; background: #efede6; }
 body { cursor: auto; }
 
 .admin {
   --u: 0.62px; /* veličina obrasca: 26 jedinica ≈ 16 px */
+  --green-deep: #0b4f2d;
+  --line: rgba(0, 0, 0, 0.08);
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(20, 40, 30, 0.06), 0 4px 14px rgba(20, 40, 30, 0.05);
+  /* islamski geometrijski uzorak (osmokraka zvijezda), tanke zlatne linije */
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d6c290' stroke-width='1'%3E%3Crect x='17' y='17' width='22' height='22'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3Cpath d='M28 0v12.4M28 43.6V56M0 28h12.4M43.6 28H56'/%3E%3C/g%3E%3C/svg%3E");
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
@@ -13,78 +22,211 @@ body { cursor: auto; }
   line-height: 1.45;
 }
 
-.admin h1 { font-size: 26px; margin: 0 0 12px; letter-spacing: -0.01em; }
-.admin h2 { font-size: 20px; margin: 0 0 8px; }
+.admin h1 { font-size: 28px; line-height: 1.15; margin: 0; letter-spacing: -0.015em; }
+.admin h2 { font-size: 19px; line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
 .admin-muted { color: var(--muted); }
-.admin-error { color: var(--error); font-weight: 600; margin: 8px 0; }
-.admin-ok { color: var(--ok); font-weight: 600; margin: 8px 0; }
+.admin-error { color: var(--error); font-weight: 600; margin: 0; }
+.admin-ok { color: var(--ok); font-weight: 600; margin: 0; }
 
+/* ---------- Polja i dugmad ---------- */
 .admin input, .admin select, .admin textarea, .admin button { font: inherit; }
-.admin label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
-.admin label.check { flex-direction: row; align-items: flex-start; gap: 10px; color: var(--text); }
-.admin label.check input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.admin label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 15px; }
+.admin label.check { flex-direction: row; align-items: flex-start; gap: 10px; color: var(--text); font-size: 15px; }
+.admin label.check input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
 .admin :is(input:not([type="checkbox"]), select) {
   color: var(--text);
   background: var(--card-solid);
-  border: 2px solid var(--card-border);
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
   border-radius: 10px;
   padding: 10px 12px;
   min-width: 0;
+  min-height: 44px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.admin :is(input:not([type="checkbox"]), select):hover { border-color: rgba(0, 0, 0, 0.28); }
+.admin :is(input:not([type="checkbox"]), select):focus-visible {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
 }
 .admin button {
   cursor: pointer;
   color: var(--text);
   background: var(--card-solid);
-  border: 2px solid var(--card-border);
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
   border-radius: 10px;
-  padding: 10px 18px;
+  padding: 9px 16px;
+  min-height: 44px;
   font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
+.admin button:hover:not(:disabled) { border-color: rgba(0, 0, 0, 0.3); }
 .admin button:disabled { opacity: 0.45; cursor: not-allowed; }
 .admin button.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.admin button.primary:hover:not(:disabled) { background: var(--green-deep); border-color: var(--green-deep); }
 .admin button.danger { color: var(--error); }
-.admin button.link { background: none; border: none; padding: 4px 0; color: var(--accent); font-weight: 600; }
-.admin :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.admin button.danger:hover:not(:disabled) { border-color: var(--error); background: #fdf1f0; }
+.admin button.link {
+  background: none;
+  border: none;
+  min-height: 0;
+  padding: 4px 0;
+  color: var(--green);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.admin button.link:hover { text-decoration: underline; }
+.admin :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
 .admin-card {
   background: var(--card-solid);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 24px;
   display: grid;
-  gap: 14px;
+  gap: 16px;
 }
 .admin-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-/* Prijava */
 .admin-center { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
-.auth { width: min(100%, 400px); }
-.auth-links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.admin-brand { font-weight: 800; color: var(--green); letter-spacing: 0.02em; }
 
-/* Zaglavlje i kartice */
+/* ---------- Prijava ---------- */
+.auth-page { min-height: 100vh; display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; }
+.auth-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 48px;
+  color: #f1efe8;
+  background-color: var(--green-deep);
+  background-image: var(--pattern), radial-gradient(120% 80% at 0% 0%, #0f7a43 0%, transparent 60%);
+  background-size: 56px 56px, auto;
+  overflow: hidden;
+}
+/* uzorak tiho izblijedi prema tekstu */
+.auth-brand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 79, 45, 0.92) 0%, rgba(11, 79, 45, 0.35) 55%, rgba(11, 79, 45, 0.6) 100%);
+  pointer-events: none;
+}
+.auth-brand > * { position: relative; z-index: 1; }
+.auth-brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: 0.01em; }
+.auth-emblem { width: 36px; height: 36px; color: #d6c290; }
+.auth-brand-line {
+  margin: auto 0 14px;
+  max-width: 22ch;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.auth-brand-foot { margin: 0; color: #d6c290; font-size: 15px; }
+
+.auth-panel { display: grid; place-items: center; padding: 40px 24px; }
+.auth { width: min(100%, 380px); display: grid; gap: 16px; }
+.auth h1 { margin-bottom: 4px; }
+.auth-lead { margin: -8px 0 4px; font-size: 15px; }
+.auth button.primary { margin-top: 4px; }
+.auth-links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 4px; border-top: 1px solid var(--line); }
+.auth-links button.link:first-child { margin-top: 10px; }
+
+.password-field { position: relative; display: flex; }
+.password-field input { flex: 1; padding-right: 84px !important; }
+.admin .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+}
+.admin .password-toggle:hover { background: var(--bg); color: var(--text); }
+
+/* ---------- Zaglavlje i tabovi ---------- */
 .admin-header {
   position: sticky;
   top: 0;
   z-index: 5;
+  background: var(--card-solid);
+  border-bottom: 1px solid var(--line);
+}
+.admin-header-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 16px;
-  padding: 12px 20px;
-  background: var(--card-solid);
-  border-bottom: 1px solid var(--card-border);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 24px 8px;
 }
+.admin-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--green-deep); font-size: 17px; }
+.admin-emblem { width: 28px; height: 28px; color: var(--green); }
 .admin-dzemat { font-weight: 700; max-width: 100%; }
+.admin .admin-dzemat { min-height: 40px; padding: 6px 10px; border-color: var(--line); background-color: var(--bg); }
 .admin-user { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .admin-email { font-size: 14px; }
-.admin-tabs { display: flex; gap: 6px; padding: 14px 20px 0; max-width: 1000px; margin: 0 auto; }
-.admin-tabs button { border-radius: 999px; }
-.admin-tabs button[aria-selected="true"] { background: var(--green); border-color: var(--green); color: #fff; }
-.admin-main { max-width: 1000px; margin: 0 auto; padding: 16px 20px 60px; }
-.admin-main.narrow { max-width: 560px; }
+.admin-user > button:not(.link) { min-height: 38px; padding: 6px 14px; }
 
-/* Postavke: obrazac s TV-a kao dio stranice, ne kao prozor */
+.admin-tabs { display: flex; gap: 4px; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.admin .admin-tabs button {
+  position: relative;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: none;
+  color: var(--muted);
+}
+.admin .admin-tabs button:hover { color: var(--text); background: var(--bg); }
+.admin .admin-tabs button[aria-selected="true"] { color: var(--green-deep); }
+.admin .admin-tabs button[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--green);
+}
+
+.admin-main { max-width: 820px; margin: 0 auto; padding: 28px 24px 80px; }
+.admin-main.wide { max-width: 1180px; }
+.admin-main.narrow { max-width: 560px; }
+.admin-main.narrow h1 { margin-bottom: 16px; }
+
+/* ---------- Postavke: meni sa sekcijama + obrazac ---------- */
+.settings-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+.settings-nav { position: sticky; top: 124px; display: grid; gap: 2px; }
+.settings-nav-title { margin: 0 0 6px 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.settings-nav a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.3;
+  border-left: 3px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.settings-nav a:hover { background: rgba(0, 0, 0, 0.04); color: var(--text); }
+.settings-nav a[aria-current="true"] {
+  color: var(--green-deep);
+  font-weight: 600;
+  background: var(--green-soft);
+  border-left-color: var(--green);
+  border-radius: 0 8px 8px 0;
+}
+
 .admin .admin-settings {
   width: 100%;
   max-height: none;
@@ -93,46 +235,208 @@ body { cursor: auto; }
   border: none;
   box-shadow: none;
   padding: 0;
+  font-size: 16px;
 }
-.admin .admin-settings fieldset { background: var(--card-solid); }
+/* sekcija = kartica s naslovom iznad (umjesto naslova utisnutog u okvir) */
+.admin .admin-settings fieldset {
+  position: relative;
+  margin: 0 0 20px;
+  padding: 66px 24px 22px;
+  gap: 16px 20px;
+  background: var(--card-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 130px;
+}
+.admin .admin-settings fieldset:focus { outline: none; }
+.admin .admin-settings legend {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  padding: 0;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.admin .admin-settings fieldset::before {
+  content: '';
+  position: absolute;
+  top: 52px;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: var(--line);
+}
+.admin .admin-settings :is(input, select, textarea) {
+  font-size: 16px;
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.admin .admin-settings :is(input, select, textarea):focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.admin .admin-settings input[type="checkbox"] { width: 18px; height: 18px; padding: 0; }
+.admin .admin-settings input[type="checkbox"]:focus { box-shadow: none; outline: 3px solid var(--green); }
+.admin .admin-settings label { font-size: 15px; gap: 6px; }
+.admin .admin-settings label.check { gap: 10px; }
+.admin .admin-settings .field-note { font-size: 14px; border-left-width: 3px; padding: 10px 14px; }
+.admin .admin-settings .field-hint { font-size: 13.5px; }
+
+/* traka s dugmadima ostaje na dnu prozora */
 .admin .admin-settings .settings-actions {
   position: sticky;
-  bottom: 0;
-  padding: 12px 0;
-  background: var(--bg);
-  border-top: 1px solid var(--card-border);
+  bottom: 12px;
+  z-index: 3;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgba(20, 40, 30, 0.14);
 }
+.admin .admin-settings .settings-actions button { padding: 9px 18px; font-size: 16px; }
+.admin .admin-settings .settings-actions .primary { min-width: 130px; }
+
 .admin-banner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 16px;
-  margin-bottom: 16px;
-  padding: 12px 16px;
-  border-radius: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
   background: #fff4d6;
   border: 1px solid #e8c873;
   color: #5c4300;
   font-size: 15px;
 }
 
-/* Ekrani */
-.screens { display: grid; gap: 16px; }
-.pair-fields, .screen-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.screen-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.screen-name { display: flex; gap: 8px; flex: 1 1 260px; }
-.screen-name input { flex: 1; font-weight: 700; font-size: 18px; }
-.screen-status { font-size: 14px; color: var(--muted); }
-.screen-status.on { color: var(--ok); font-weight: 700; }
-.screen-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+/* poruka "Sačuvano" / greška: iznad trake s dugmadima */
+.admin-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  z-index: 10;
+  max-width: min(92vw, 520px);
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.admin-toast.is-ok { background: var(--green-deep); opacity: 1; transform: translate(-50%, 0); }
+.admin-toast.is-error { background: var(--error); opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 
-/* Mobitel */
+/* ---------- Ekrani ---------- */
+.screens { display: grid; gap: 16px; }
+.screens-title { display: flex; align-items: baseline; gap: 8px; margin-top: 12px !important; }
+.screens-title .admin-muted { font-size: 15px; font-weight: 600; }
+.screens-empty { margin: 0; padding: 22px; border: 1.5px dashed rgba(0, 0, 0, 0.16); border-radius: var(--radius); text-align: center; }
+
+.pair-form { border-top: 3px solid var(--green); }
+.pair-steps { margin: 0; padding-left: 22px; color: var(--muted); display: grid; gap: 4px; }
+.pair-steps li::marker { color: var(--green); font-weight: 700; }
+.pair-fields, .screen-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+.admin input.pair-code {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.admin input.pair-code::placeholder { font-size: 16px; font-weight: 400; letter-spacing: normal; text-transform: none; }
+
+.screen-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.tv-glyph { width: 40px; height: 40px; flex: none; fill: var(--green-soft); stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; }
+.screen-name { display: flex; gap: 8px; flex: 1 1 150px; min-width: 0; }
+.screen-name input { flex: 1; font-weight: 700; font-size: 18px; }
+.admin .screen-name input:not(:focus) { border-color: transparent; background: transparent; padding-left: 6px; }
+.admin .screen-name input:not(:focus):hover { border-color: rgba(0, 0, 0, 0.14); }
+.screen-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.05);
+}
+.screen-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.screen-status.on { color: var(--green-deep); background: var(--green-soft); }
+.screen-status.on .screen-dot { opacity: 1; background: var(--green); box-shadow: 0 0 0 3px rgba(15, 122, 67, 0.2); }
+.screen-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+/* ---------- Tablet i mobitel ---------- */
+@media (max-width: 960px) {
+  .settings-layout { grid-template-columns: 1fr; gap: 16px; }
+  /* na tabletu i mobitelu je meni samo na vrhu stranice: ne lijepi se, nestane pri skrolanju */
+  .settings-nav {
+    position: static;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin: -8px -24px 0;
+    padding: 8px 24px;
+    background: var(--bg);
+    scrollbar-width: none;
+  }
+  .settings-nav::-webkit-scrollbar { display: none; }
+  .settings-nav-title { display: none; }
+  .settings-nav a { flex: none; white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; background: var(--card-solid); padding: 7px 14px; font-size: 14px; }
+  .settings-nav a[aria-current="true"] { border-radius: 999px; border-color: var(--green); background: var(--green); color: #fff; }
+  .admin .admin-settings fieldset { scroll-margin-top: 125px; }
+}
+
+@media (max-width: 760px) {
+  .auth-page { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .auth-brand { padding: 22px 20px 24px; }
+  .auth-brand-line { margin: 18px 0 6px; font-size: 22px; max-width: none; }
+  .auth-brand-foot { display: none; }
+  .auth-panel { place-items: start center; padding: 28px 20px 40px; }
+}
+
 @media (max-width: 700px) {
-  .admin-header { padding: 10px 14px; }
+  .admin-header-row { padding: 10px 14px 6px; }
   .admin-dzemat { order: 3; flex: 1 1 100%; }
-  .admin-tabs, .admin-main { padding-left: 14px; padding-right: 14px; }
-  .admin .admin-settings fieldset { grid-template-columns: 1fr; }
+  .admin-email { display: none; }
+  .admin-tabs { padding: 0 8px; }
+  .admin-main { padding: 18px 14px 80px; }
+  .settings-nav { margin: -4px -14px 0; padding: 8px 14px; }
+  .admin .admin-settings fieldset { grid-template-columns: 1fr; padding: 62px 16px 18px; scroll-margin-top: 168px; }
+  .admin .admin-settings legend { left: 16px; top: 18px; }
+  .admin .admin-settings fieldset::before { left: 16px; right: 16px; top: 48px; }
   .admin .admin-settings .offsets { grid-template-columns: repeat(3, 1fr); }
-  .admin .admin-settings .settings-actions .danger { margin-left: 0; }
+  .admin .admin-settings .settings-actions { bottom: 8px; }
+  .admin .admin-settings .settings-actions { flex-wrap: nowrap; gap: 6px; padding: 8px; }
+  .admin .admin-settings .settings-actions button { flex: 1 1 auto; min-width: 0; padding: 8px 10px; font-size: 14.5px; white-space: nowrap; }
+  .admin .admin-settings .settings-actions .primary { min-width: 0; flex-grow: 2; }
+  .admin .admin-settings .settings-actions .danger { margin-left: 0; flex: none; border-color: transparent; background: none; padding: 8px 6px; }
+  .admin-card { padding: 18px 16px; }
   .pair-fields, .screen-fields { grid-template-columns: 1fr; }
+  .admin-toast { bottom: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin *, .admin *::before, .admin *::after { transition: none !important; }
 }

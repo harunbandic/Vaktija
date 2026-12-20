@@ -4,6 +4,7 @@ import { DEFAULT_CONFIG } from '../config/defaultConfig.js';
 import AuthScreen, { NewPasswordScreen } from './AuthScreen.jsx';
 import SettingsTab from './SettingsTab.jsx';
 import ScreensTab from './ScreensTab.jsx';
+import { Emblem } from '../components/icons.jsx';
 
 // Web admin panel: prijava, izbor džemata, postavke džemata i ekrani (TV-ovi).
 
@@ -117,6 +118,12 @@ function Dashboard({ session }) {
     load();
   }, [load]);
 
+  // Odjava uvijek uspije na ovom uređaju, i kad server ne odgovori (npr. nema interneta)
+  const logout = async () => {
+    const { error: err } = await sb.auth.signOut();
+    if (err) await sb.auth.signOut({ scope: 'local' });
+  };
+
   const select = (id) => {
     setCurrent(id);
     localStorage.setItem(CURRENT_KEY, id);
@@ -127,29 +134,45 @@ function Dashboard({ session }) {
 
   const active = dzemati.find((d) => d.id === current) || dzemati[0];
 
+  const showTabs = Boolean(active && !creating);
   const header = (
     <header className="admin-header">
-      <div className="admin-brand">TV Vaktija</div>
-      {active && !creating && (
-        <select className="admin-dzemat" value={active.id} onChange={(e) => select(e.target.value)} aria-label="Džemat">
-          {dzemati.map((d) => (
-            <option key={d.id} value={d.id}>
-              {d.name}
-            </option>
-          ))}
-        </select>
-      )}
-      <div className="admin-user">
-        {active && !creating && (
-          <button type="button" className="link" onClick={() => setCreating(true)}>
-            + Novi džemat
-          </button>
+      <div className="admin-header-row">
+        <div className="admin-brand">
+          <Emblem className="admin-emblem" />
+          TV Vaktija
+        </div>
+        {showTabs && (
+          <select className="admin-dzemat" value={active.id} onChange={(e) => select(e.target.value)} aria-label="Džemat">
+            {dzemati.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
+          </select>
         )}
-        <span className="admin-muted admin-email">{session.user.email}</span>
-        <button type="button" onClick={() => sb.auth.signOut()}>
-          Odjava
-        </button>
+        <div className="admin-user">
+          {showTabs && (
+            <button type="button" className="link" onClick={() => setCreating(true)}>
+              + Novi džemat
+            </button>
+          )}
+          <span className="admin-muted admin-email">{session.user.email}</span>
+          <button type="button" onClick={logout}>
+            Odjava
+          </button>
+        </div>
       </div>
+      {showTabs && (
+        <nav className="admin-tabs" role="tablist" aria-label="Dijelovi panela">
+          <button type="button" role="tab" aria-selected={tab === 'settings'} onClick={() => setTab('settings')}>
+            Postavke džemata
+          </button>
+          <button type="button" role="tab" aria-selected={tab === 'screens'} onClick={() => setTab('screens')}>
+            Ekrani (TV-ovi)
+          </button>
+        </nav>
+      )}
     </header>
   );
 
@@ -176,15 +199,7 @@ function Dashboard({ session }) {
   return (
     <>
       {header}
-      <nav className="admin-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === 'settings'} onClick={() => setTab('settings')}>
-          Postavke
-        </button>
-        <button type="button" role="tab" aria-selected={tab === 'screens'} onClick={() => setTab('screens')}>
-          Ekrani
-        </button>
-      </nav>
-      <main className="admin-main">
+      <main className={tab === 'settings' ? 'admin-main wide' : 'admin-main'}>
         {tab === 'settings' ? (
           <SettingsTab key={active.id} dzematId={active.id} />
         ) : (

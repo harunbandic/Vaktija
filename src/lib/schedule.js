@@ -107,15 +107,14 @@ export function buildSchedule(now, todayVakat, tomorrowVakat, config, isRamadan)
     }
   }
 
-  // Teravija u ramazanu; ako je uključeno, u tabeli i odbrojavanju zamjenjuje jaciju
+  // Teravija u ramazanu: po defaultu ispod jacije; ako je uključeno, zamjenjuje jaciju
+  // u tabeli i odbrojavanju.
   const teravija = isRamadan ? resolveTeravija(config.ramadan, aksam.minutes, jacija.minutes) : null;
   if (teravija) {
     jacija.teravijaMinutes = teravija.minutes;
+    jacija.teravijaAt = atMinutes(now, teravija.minutes);
     if (teravija.adjusted) jacija.teravijaAdjusted = true;
-    if (config.ramadan?.showTeravija !== false) {
-      jacija.teravija = true;
-      jacija.teravijaAt = atMinutes(now, teravija.minutes);
-    }
+    if (config.ramadan?.teravijaInsteadOfJacija === true) jacija.teravija = true;
   }
 
   // Trenutni = zadnji vakat koji je nastupio; prije zore je još uvijek jučerašnja jacija.
@@ -139,6 +138,10 @@ export function buildSchedule(now, todayVakat, tomorrowVakat, config, isRamadan)
   let next = found || tomorrowZora;
   if (found?.dzuma) next = { ...found, key: 'dzuma', at: found.dzumaAt };
   else if (found?.teravija) next = { ...found, key: 'teravija', at: found.teravijaAt };
+  // Teravija ispod jacije: kad jacija prođe, odbrojava se do teravije (ako je kasnije od jacije)
+  else if (!found && jacija.teravijaAt && jacija.teravijaAt.getTime() > nowMs) {
+    next = { ...jacija, key: 'teravija', at: jacija.teravijaAt };
+  }
 
   return { items, currentIndex, next, tomorrowZora };
 }

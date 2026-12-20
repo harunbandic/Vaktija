@@ -19,16 +19,28 @@ export default function Banner({ now, welcome, notices, daily, content, rotateSe
   const secs = now.getTime() / 1000;
   const idx = Math.floor(secs / period) % items.length;
   const frac = (secs % period) / period;
-  const item = items[idx];
-  const len = item.kind === 'welcome' ? 0 : item.text.length;
-  const size = len > VERY_LONG_TEXT ? ' is-very-long' : len > LONG_TEXT ? ' is-long' : '';
+  const sizeOf = (it) => {
+    const len = it.kind === 'welcome' ? 0 : it.text.length;
+    return len > VERY_LONG_TEXT ? ' is-very-long' : len > LONG_TEXT ? ' is-long' : '';
+  };
 
+  // Svi tekstovi su složeni jedan preko drugog u istoj ćeliji, a vidi se samo trenutni.
+  // Traka je zato uvijek visoka koliko najduži tekst, pa se ne mijenja (i ne pomjera ostatak
+  // ekrana) kad dođe duži ili kraći tekst; tekstovi se samo pretapaju.
   return (
-    <section className={`banner banner-${item.kind}${size}`}>
-      <div className="banner-body" key={`${item.id}-${idx}`}>
-        {item.label && <div className="banner-label">{item.label}</div>}
-        <p className="banner-text">{item.text}</p>
-        {item.source && <p className="banner-source">{item.source}</p>}
+    <section className="banner">
+      <div className="banner-stack">
+        {items.map((it, i) => (
+          <div
+            key={`${it.id || ''}-${i}`}
+            className={`banner-body banner-${it.kind}${sizeOf(it)}${i === idx ? ' is-active' : ''}`}
+            aria-hidden={i === idx ? undefined : 'true'}
+          >
+            {it.label && <div className="banner-label">{it.label}</div>}
+            <p className="banner-text">{it.text}</p>
+            {it.source && <p className="banner-source">{it.source}</p>}
+          </div>
+        ))}
       </div>
       {items.length > 1 && (
         <div className="banner-segments">

@@ -38,7 +38,10 @@ export const DEFAULT_CONFIG = {
   // Ramazan
   ramadan: {
     mode: 'auto', // 'auto' (prema hidžretskom datumu) | 'on' | 'off'
-    showTeravija: true, // u tabeli i odbrojavanju umjesto jacije piše teravija
+    // false: u tabeli piše jacija, a teravija ispod nje; odbrojava se do jacije, pa do teravije.
+    // true: umjesto jacije piše teravija (jacija ispod), odbrojava se odmah do teravije.
+    // (Novi ključ umjesto starog showTeravija, da i već sačuvane postavke dobiju novi default.)
+    teravijaInsteadOfJacija: false,
     // Vrijeme teravije: X minuta nakon akšama ili jacije, ili fiksno vrijeme.
     // Nikad ranije od jacije – tada se pomjera na jaciju.
     teravijaFrom: 'aksam', // 'aksam' | 'jacija' | 'fixed'

@@ -22,7 +22,9 @@ body {
   --green-soft: rgba(15, 122, 67, 0.13);
   --gold: #9b8a5f;
   --gold-text: #7a6a42;
-  --gold-bar: #9b8a5f;
+  /* tamnija zlatna za velike cifre i bijeli tekst na zlatnoj podlozi (kontrast ~4.7:1) */
+  --gold-strong: #85713c;
+  --gold-bar: #85713c;
   --surface: rgba(255, 255, 255, 0.86);
   --surface-border: rgba(255, 255, 255, 0.95);
   --row-line: rgba(0, 0, 0, 0.06);
@@ -50,7 +52,8 @@ body {
   --green-soft: rgba(63, 187, 123, 0.15);
   --gold: #d0bb8a;
   --gold-text: #d0bb8a;
-  --gold-bar: #8c7b52;
+  --gold-strong: #d6c290;
+  --gold-bar: #7d6a3a;
   --surface: rgba(255, 255, 255, 0.055);
   --surface-border: rgba(255, 255, 255, 0.07);
   --row-line: rgba(255, 255, 255, 0.07);
@@ -187,7 +190,7 @@ body {
   padding: calc(var(--u) * 4) calc(var(--u) * 46);
   color: var(--text);
 }
-.layout-vertical .clock-card { font-size: calc(var(--u) * 140); }
+.layout-vertical .clock-card { font-size: calc(var(--u) * 140); width: 100%; text-align: center; }
 .layout-horizontal .clock-block { align-items: stretch; min-height: 0; }
 .layout-horizontal .clock-card {
   width: 100%;
@@ -232,10 +235,10 @@ body {
   color: var(--green);
   margin-left: calc(var(--u) * 16);
 }
-.is-hijri .date-day { color: var(--gold); }
+.is-hijri .date-day { color: var(--gold-strong); }
 .date-my { display: flex; flex-direction: column; margin-left: calc(var(--u) * 12); min-width: 0; }
 .date-month {
-  font-size: calc(var(--u) * 22);
+  font-size: calc(var(--u) * 26);
   font-weight: 700;
   text-transform: uppercase;
   line-height: 1.1;
@@ -245,7 +248,7 @@ body {
 .is-greg .date-month { color: var(--green); }
 .is-hijri .date-month { color: var(--gold-text); }
 .date-year { font-size: calc(var(--u) * 48); font-weight: 800; line-height: 1.05; color: var(--green); }
-.is-hijri .date-year { color: var(--gold); }
+.is-hijri .date-year { color: var(--gold-strong); }
 
 /* ---------- Tabela vakata ---------- */
 .table {
@@ -299,11 +302,13 @@ body {
   line-height: 1.2;
   color: var(--muted);
 }
-.row.is-current { background: var(--green-soft); }
+/* Trenutni vakat: puna zelena traka (kao zaglavlje tabele i donja traka) */
+.row.is-current { background: var(--current-solid); border-top-color: transparent; }
+.row.is-current + .row { border-top-color: transparent; }
 .row.is-current .row-label,
 .row.is-current .row-time,
-.row.is-current .row-ar,
-.row.is-current .row-sub { color: var(--green); }
+.row.is-current .row-ar { color: var(--current-text); }
+.row.is-current .row-sub { color: var(--current-text); opacity: 0.85; }
 
 .layout-vertical .table-head { font-size: calc(var(--u) * 30); padding: calc(var(--u) * 12) calc(var(--u) * 20); }
 .layout-vertical .row-label { font-size: calc(var(--u) * 30); }
@@ -336,7 +341,7 @@ body {
 }
 .countdown-sep { color: var(--muted); font-weight: 400; }
 .countdown-ar { font-family: Amiri, "Noto Naskh Arabic", serif; font-weight: 400; text-transform: none; font-size: 1.05em; }
-.countdown-value { font-size: calc(var(--u) * 124); font-weight: 800; line-height: 1.05; color: var(--gold); letter-spacing: -0.01em; }
+.countdown-value { font-size: calc(var(--u) * 124); font-weight: 800; line-height: 1.05; color: var(--gold-strong); letter-spacing: -0.01em; }
 .layout-vertical .countdown-value { font-size: calc(var(--u) * 116); }
 .layout-horizontal .countdown-value { font-size: calc(var(--u) * 118); }
 
@@ -358,7 +363,16 @@ body {
   overflow: hidden;
 }
 .banner.is-empty { visibility: hidden; }
-.banner-body { animation: fadeIn 0.8s ease; max-width: 100%; }
+/* Svi tekstovi u istoj ćeliji: ćelija je visoka koliko najduži, vidljiv je samo aktivni */
+.banner-stack { display: grid; width: 100%; align-items: center; justify-items: center; }
+.banner-body {
+  grid-area: 1 / 1;
+  max-width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.7s ease, visibility 0s linear 0.7s;
+}
+.banner-body.is-active { opacity: 1; visibility: visible; transition: opacity 0.7s ease 0.2s, visibility 0s; }
 .banner-label {
   font-size: calc(var(--u) * 20);
   font-weight: 700;
@@ -384,11 +398,11 @@ body {
   font-style: italic;
   font-size: calc(var(--u) * 40);
 }
-.banner.is-long .banner-text { font-size: calc(var(--u) * 33); }
-.banner.is-very-long .banner-text { font-size: calc(var(--u) * 28); }
+.banner-body.is-long .banner-text { font-size: calc(var(--u) * 33); }
+.banner-body.is-very-long .banner-text { font-size: calc(var(--u) * 28); }
 /* Dugi ajeti se prikazuju cijeli (uspravno trebaju više redova) */
-.banner.is-long .banner-text { -webkit-line-clamp: 4; }
-.banner.is-very-long .banner-text { -webkit-line-clamp: 6; }
+.banner-body.is-long .banner-text { -webkit-line-clamp: 4; }
+.banner-body.is-very-long .banner-text { -webkit-line-clamp: 6; }
 .banner-content .banner-text::before { content: "\201E"; }
 .banner-content .banner-text::after { content: "\201C"; }
 .banner-source { margin: calc(var(--u) * 6) 0 0; font-size: calc(var(--u) * 24); color: var(--banner-accent); }

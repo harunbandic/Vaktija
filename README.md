@@ -47,14 +47,16 @@ Dodajte `?t=` u URL da simulirate vrijeme:
 | --- | --- |
 | `/?t=2026-12-11T10:30` | zimski petak – DŽUMA-NAMAZ u 12:00 |
 | `/?t=2027-02-12T11:50` | petak kad je podne u 12:05 – džuma u 12:05 (ramazan) |
-| `/?t=2027-02-12T18:50` | ramazan – teravija umjesto jacije, odbrojavanje do teravije |
+| `/?t=2027-02-12T18:00` | ramazan – jacija, a ispod nje teravija; odbrojavanje do jacije |
+| `/?t=2027-02-12T18:50` | ramazan poslije jacije – odbrojavanje do teravije |
 | `/?t=2027-07-09T12:30` | ljetni petak – DŽUMA-NAMAZ u 13:00 |
 | `/?t=2026-12-11T12:20` | poslije džume – odbrojavanje do ikindije |
 | `/?t=2026-12-08T13:58` | zatamnjen ekran (ikindija u toku) |
 | `/?t=2026-12-07T23:40` | poslije jacije – odbrojavanje do sutrašnje zore |
 
-U ramazanu tabela umjesto jacije pokazuje teraviju (zadano 2 sata nakon akšama; mijenja se u
-postavkama). Ramazanski mod se uključuje sam prema hidžretskom datumu, ili ručno u postavkama
+U ramazanu tabela pokazuje jaciju, a ispod nje teraviju (zadano 2 sata nakon akšama; mijenja se u
+postavkama, gdje se može uključiti i da teravija stoji umjesto jacije). Ramazanski mod se uključuje
+sam prema hidžretskom datumu, ili ručno u postavkama
 (Ramazanski mod = Uključen).
 
 ## Upravljanje
@@ -152,14 +154,26 @@ Svaki džemat pravi svoj nalog i vidi samo svoje ekrane i postavke.
 
 1. Supabase projekat; URL i *publishable* ključ upisati u `.env` (ključ je javan; secret ključ
    nikad ne ide u aplikaciju).
-2. Supabase → SQL Editor → pokrenuti redom `supabase/migrations/0001_init.sql` i
-   `0002_device_id.sql` (TV ostaje povezan i nakon ponovne instalacije aplikacije).
+2. Supabase → SQL Editor → pokrenuti redom `supabase/migrations/0001_init.sql`,
+   `0002_device_id.sql` (TV ostaje povezan i nakon ponovne instalacije aplikacije) i
+   `0003_security.sql` (ograničenje pogađanja koda, veličine postavki i šta TV smije mijenjati).
 3. Authentication → Sign In / Providers: uključiti **Anonymous sign-ins**, a kod Email-a
    isključiti **Confirm email** dok se ne podesi vlastiti SMTP (ugrađeni Supabase email šalje
    samo članovima tima, 2 poruke na sat; bez SMTP-a ne radi ni „Zaboravljena lozinka”).
 4. Vercel: importovati GitHub repo (postavke su u `vercel.json`); dobijeni URL upisati u
    Supabase → Authentication → URL Configuration → Site URL. Na Vercelu se objavljuje samo
    panel: glavna adresa (`/`) preusmjerava na `/admin`, a TV prikaz radi samo u APK-u.
+
+**Sigurnost:** adresa baze i *publishable* ključ se vide u pregledniku (Inspect) i to je normalno:
+šta ko smije određuju pravila u bazi (RLS), ne skrivanje ključa. Bez prijave se ne može pročitati
+ni promijeniti ništa; prijavljeni admin vidi i mijenja samo svoje džemate i njihove ekrane, a TV
+samo sebe i postavke svog džemata. Pogrešan kod za povezivanje smije se upisati najviše 10 puta u
+15 minuta. Vercel šalje sigurnosna zaglavlja (`vercel.json`): stranica učitava kod samo sa svoje
+adrese, razgovara samo sa Supabase-om i vaktija.ba i ne može se ugraditi u tuđu stranicu.
+Preporuke u Supabase-u (Authentication): minimalna dužina lozinke 8; kad se podesi SMTP,
+uključiti **Confirm email** (bez toga se neko može registrovati tuđim emailom); u URL Configuration
+→ Redirect URLs dozvoliti samo Vercel adresu. CAPTCHA (Attack Protection) **ne uključivati** dok
+je panel i TV ne podrže u kodu: tada bi prijava i povezivanje TV-ova prestali raditi.
 
 Lokalno: `npm run dev` → TV na `http://localhost:5173/`, panel na `http://localhost:5173/admin.html`.
 

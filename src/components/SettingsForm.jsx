@@ -353,10 +353,10 @@ export default function SettingsForm({
         <label className="check">
           <input
             type="checkbox"
-            checked={draft.ramadan.showTeravija !== false}
-            onChange={(e) => set('ramadan.showTeravija', e.target.checked)}
+            checked={draft.ramadan.teravijaInsteadOfJacija === true}
+            onChange={(e) => set('ramadan.teravijaInsteadOfJacija', e.target.checked)}
           />
-          U ramazanu umjesto jacije prikaži teraviju
+          U ramazanu umjesto jacije prikaži teraviju (inače je teravija ispod jacije)
         </label>
         <label>
           Vrijeme teravije

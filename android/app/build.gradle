@@ -7,8 +7,9 @@ android {
         applicationId "ba.vasdomen.tvvaktija"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // svaki build na GitHubu ima veći broj verzije, pa se instalira kao novija preko stare
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer)
+        versionName "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,7 +17,26 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Stalni ključ za potpis (iz GitHub tajni, vidi .github/workflows/android-apk.yml). Isti potpis
+    // znači da se nova verzija instalira preko stare, bez brisanja, i TV ostaje povezan s panelom.
+    // Bez ključa (npr. lokalni build) koristi se obični debug potpis.
+    def keystorePath = System.getenv("TVV_KEYSTORE_FILE")
+    def stableSigning = keystorePath && file(keystorePath).exists()
+    signingConfigs {
+        if (stableSigning) {
+            stable {
+                storeFile file(keystorePath)
+                storeType "pkcs12"
+                storePassword System.getenv("TVV_KEYSTORE_PASSWORD")
+                keyAlias "tvvaktija"
+                keyPassword System.getenv("TVV_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
+        debug {
+            if (stableSigning) signingConfig signingConfigs.stable
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

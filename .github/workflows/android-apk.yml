@@ -31,8 +31,24 @@ jobs:
           java-version: 21
           cache: gradle
 
+      # Stalni ključ iz GitHub tajni (Settings → Secrets and variables → Actions). Bez tajni se
+      # APK potpiše običnim debug ključem, koji je svaki put drugi.
+      - name: Ključ za potpis
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/tv-vaktija.keystore"
+            echo "TVV_KEYSTORE_FILE=$RUNNER_TEMP/tv-vaktija.keystore" >> "$GITHUB_ENV"
+            echo "Potpis: stalni ključ"
+          else
+            echo "::warning::Nema tajne ANDROID_KEYSTORE_BASE64 – APK se ne može instalirati preko stare verzije"
+          fi
+
       - name: Build APK-a
         working-directory: android
+        env:
+          TVV_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon

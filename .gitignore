@@ -2,3 +2,7 @@ node_modules/
 dist/
 .playwright-mcp/
 *.log
+
+# ključ za potpis APK-a nikad u repozitorij
+*.keystore
+*.jks

@@ -125,6 +125,12 @@ Na Android TV-u sat se sinhronizuje preko interneta; ako ekran sedmicama radi be
 zaostajati. Ekran ne prikazuje status sinhronizacije (statusna traka je uklonjena), pa povremeno
 provjerite tačnost sata i postavite vremensku zonu uređaja na *Europe/Sarajevo*.
 
+**APK s GitHuba:** svaki push na `main` napravi APK (Actions → „Android APK” → Artifacts →
+`tv-vaktija-apk`). Potpisuje se stalnim ključem iz GitHub tajni `ANDROID_KEYSTORE_BASE64` i
+`ANDROID_KEYSTORE_PASSWORD`, pa se nova verzija instalira preko stare (bez brisanja, TV ostaje
+povezan). Ključ se čuva van repozitorija (repozitorij je javan); bez njega se sljedeća verzija
+ne može instalirati preko postojeće, pa ga treba imati i na rezervnoj kopiji.
+
 ## Napomene
 
 - **Podaci:** vremena dolaze s vaktija.ba (Islamska zajednica u BiH). Za komercijalnu upotrebu
